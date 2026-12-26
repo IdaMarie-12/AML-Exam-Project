@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>2026 RCT abstracts from PubMed</title>
+<!--
+  README for pubmed_rct_2026_sections.csv.gz (DS807 exam, Problem 2, Question 3).
+  This file is the master; it replaced README.md on 26 Nov 2026. Edit it directly.
+  The notebook loading_pubmed_data.ipynb refers to it as README.html.
+  If the data file is refreshed with fetch_pubmed_rct_2026.py, update here:
+    the abstract and row counts (18,041 and 88,034), the record count (24,369)
+    and the retrieval date 2026-11-24 (three places);
+  and in the exam text the count and date in Problem 2, Q3.1.
+-->
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #59636e;
+    --rule: #d1d9e0;
+    --code-bg: #f2f4f6;
+    --head-bg: #f6f8fa;
+    --note-bg: #f6f8fa;
+    --note-rule: #8c959f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181b;
+      --fg: #e6e8eb;
+      --muted: #9aa3ad;
+      --rule: #353b43;
+      --code-bg: #23272d;
+      --head-bg: #1d2126;
+      --note-bg: #1d2126;
+      --note-rule: #6e7781;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0; }
+  .subtitle { margin: .35rem 0 2rem; color: var(--muted); font-size: 1.05rem; }
+  h2 {
+    font-size: 1.25rem; line-height: 1.3; margin: 2.25rem 0 .75rem;
+    padding-bottom: .3rem; border-bottom: 1px solid var(--rule);
+  }
+  p { margin: 0 0 1rem; }
+  code, pre {
+    font-family: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo,
+      "Liberation Mono", monospace;
+  }
+  code {
+    font-size: .9em; background: var(--code-bg); padding: .1em .35em; border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    margin: 0 0 1rem; padding: .75rem 1rem; background: var(--code-bg); border-radius: 6px;
+    overflow-x: auto; font-size: .875rem; line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+  .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td {
+    padding: .55rem .75rem; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th { background: var(--head-bg); border-bottom: 2px solid var(--rule); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  td:first-child code { display: inline-block; margin: .1rem 0; }
+  .note {
+    margin: 0 0 1rem; padding: .85rem 1rem; background: var(--note-bg);
+    border-left: 4px solid var(--note-rule); border-radius: 0 6px 6px 0;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  @media print {
+    :root {
+      --bg: #ffffff; --fg: #000000; --muted: #444444; --rule: #bbbbbb;
+      --code-bg: #f2f2f2; --head-bg: #eeeeee; --note-bg: #f5f5f5; --note-rule: #777777;
+    }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>2026 RCT abstracts from PubMed</h1>
+  <p class="subtitle">For Problem 2, Question 3</p>
+
+  <p><code>pubmed_rct_2026_sections.csv.gz</code> holds 18,041 <strong>structured</strong> abstracts
+    (88,034 rows) of randomized controlled trials with a 2026 publication date in PubMed, retrieved on
+    <strong>2026-11-24</strong> with the query below. PubMed's publication date (<code>[dp]</code>) can be
+    the electronic or the print date, so a few journal years are 2025 or 2027.</p>
+
+  <p>There is one row per section of an abstract. pandas reads it directly:</p>
+  <pre><code>df_2026 = pd.read_csv("pubmed_rct_2026_sections.csv.gz", dtype=str, keep_default_na=False)</code></pre>
+
+  <h2>Columns</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Column</th><th scope="col">Content</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>pmid</code></td><td>PubMed ID of the abstract</td></tr>
+        <tr><td><code>journal</code><br><code>title</code></td><td>journal abbreviation and article title</td></tr>
+        <tr><td><code>pub_year</code><br><code>pub_month</code></td>
+          <td>publication date as given by the journal (a few are empty, 2025 or 2027)</td></tr>
+        <tr><td><code>mesh_major</code><br><code>mesh_all</code></td>
+          <td>MeSH terms (major topics only / all), separated by <code>"; "</code></td></tr>
+        <tr><td><code>keywords</code></td>
+          <td>author keywords, separated by <code>"; "</code> (missing for about 20% of abstracts)</td></tr>
+        <tr><td><code>n_sections</code><br><code>section_no</code></td>
+          <td>number of sections in the abstract and the position of this section (0, 1, &hellip;)</td></tr>
+        <tr><td><code>label_raw</code></td>
+          <td>the section heading as written by the authors (e.g., <code>BACKGROUND</code>, <code>AIMS</code>,
+            <code>TRIAL REGISTRATION</code>)</td></tr>
+        <tr><td><code>nlm_category</code></td>
+          <td>NLM's category for that heading; may be empty or <code>UNASSIGNED</code></td></tr>
+        <tr><td><code>text</code></td>
+          <td>the text of the section (not split into sentences, not preprocessed)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How the file was made</h2>
+  <p>The file was made with <code>fetch_pubmed_rct_2026.py</code> (NCBI E-utilities) and this query:</p>
+  <pre><code>randomized controlled trial[pt] AND hasabstract AND 2026[dp]</code></pre>
+  <p>The query is split by month because PubMed returns at most 10,000 IDs per search. On 2026-11-24
+    that gave 24,369 records. Abstracts are kept when they have at least two sections and every section
+    has a heading.</p>
+  <p>To refresh the file (a few minutes):</p>
+  <pre><code>python fetch_pubmed_rct_2026.py &lt;output folder&gt;</code></pre>
+
+  <h2>Source and terms of use</h2>
+  <div class="note">
+    <p>Courtesy of the U.S. National Library of Medicine (MEDLINE&reg;/PubMed&reg;). The file is a
+      snapshot taken on 2026-11-24, so it does not reflect later changes in PubMed. NLM has not endorsed
+      this course. The abstracts may be protected by the copyright of their publishers or authors: use
+      the file only for this exam, and do not share it outside the course.</p>
+  </div>
+</main>
+</body>
+</html>

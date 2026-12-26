@@ -5,8 +5,8 @@ import sys
 
 from pathlib import Path
 
-import mathplotlib
-mathplotlib.use('Agg')
+import matplotlib
+matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 import pandas as pd
 
@@ -20,9 +20,11 @@ DATA = FOLDER.parent / "data"
 FIGURES = FOLDER.parent / "figures"
 RESULTS = FOLDER.parent / "results"
 for folder in [FIGURES, RESULTS]:
-    folder.mkdir(exists_ok = True)
+    folder.mkdir(exist_ok = True)
 
-pd.set_options("display.width", 120, "display.max_columns", 20, "display.max_colwidth", 90)
+pd.set_option("display.width", 120)
+pd.set_option("display.max_columns", 20)
+pd.set_option("display.max_colwidth", 90)
 
 def load_split(split):
     """ Load data as a table with one row per sentence. """

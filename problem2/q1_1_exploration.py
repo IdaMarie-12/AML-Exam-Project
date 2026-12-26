@@ -6,7 +6,7 @@ from collections import Counter
 
 import numpy as np
 import pandas as pd
-from mathplotlib import pyplot as plt
+from matplotlib import pyplot as plt
 
 SPLIT_COLORS = {"training": "tab:gray", "validation": "tab:cyan"}
 start_log("q1_1")
@@ -14,7 +14,7 @@ start_log("q1_1")
 # Load the data
 train = load_split("train")
 val = load_split("validation")
-splits = {"taining": train, "validation": val}
+splits = {"training": train, "validation": val}
 heading("Data")
 print("Training:", train.shape)
 print("Validation:", val.shape)
@@ -37,7 +37,7 @@ for name, df in splits.items():
         "missing_values": int(df.isna().sum().sum()),
         "labels": df["label"].nunique(),
         "repeated_positions": int(df.duplicated(["abstract_id", "sentence_id"]).sum()),
-        "abstract_not_starting_at_0": int((per-abstract["min"] != 0).sum()),
+        "abstract_not_starting_at_0": int((per_abstract["min"] != 0).sum()),
         "abstract_with_gaps": int(gaps.sum()),
     })
 
@@ -57,13 +57,13 @@ print(counts, "\n")
 print((shares * 100).round(1))
 
 ax = (shares * 100).plot.bar(figsize = (7, 3.5), rot = 0, color = list(SPLIT_COLORS.values()))
-ax.set.xlabel("")
+ax.set_xlabel("")
 ax.set_ylabel("Share of sentences (%)")
 ax.set_title("Label distribution")
 save_figure("q1_1_label_distribution")
 
 majority = shares["training"].idxmax()
-print(f"Always predicting \"{majority}\" gives {shares.loc[majority, \"validation\"]:.1%} validation accuracy.")
+print(f"Always predicting \"{majority}\" gives {shares.loc[majority, 'validation']:.1%} validation accuracy.")
 
 #-------------------------------------------
 # 3. Length of sentences and abstracts
@@ -86,7 +86,7 @@ print(train.groupby("label")["n_tokens"].describe(percentiles = [0.5, 0.95]).loc
 
 fig, axes = plt.subplots(1, 2, figsize = (11, 3.8))
 for name, df in splits.items():
-    axes[0].hist(df["n_tokens"].clip(upper = 100), bins = np.arrange(0, 102, 2), density = True, histtype = "step", linewidth = 1.8, color = SPLIT_COLORS[name], label = name)
+    axes[0].hist(df["n_tokens"].clip(upper = 100), bins = np.arange(0, 102, 2), density = True, histtype = "step", linewidth = 1.8, color = SPLIT_COLORS[name], label = name)
     axes[1].hist(abstract_lengths[name], bins = np.arange(0.5, 32.5), density = True, histtype = "step", linewidth = 1.8, color = SPLIT_COLORS[name], label = name)
 axes[0].set_xlabel("Tokens per sentence")
 axes[1].set_xlabel("Sentences per abstract")
@@ -107,7 +107,7 @@ heading("4. how does the label depend on the position?")
 
 for df in splits.values():
     last_id = df.groupby("abstract_id")["sentence_id"].transform("max")
-    df["realtive_position"] = df["sentence_id"] / last_id.clip(lower = 1)
+    df["relative_position"] = df["sentence_id"] / last_id.clip(lower = 1)
 
 MAX_POSITION = 15
 absolute = pd.crosstab(train["sentence_id"].clip(upper = MAX_POSITION), train["label"], normalize = "index")[LABELS]
@@ -208,7 +208,7 @@ for size in [1000, 2000, 5000, 10000, 20000, 30000, len(ranked)]:
     row = {"vocabulary_size": size}
     for name, words in [("training", train_words), ("validation", val_words)]:
         known = sum(count for word, count in words.items() if word in vocabulary)
-        row[f"{name} known words (%)"] = 100 * (1 - known / sum(words.values()))
+        row[f"{name} unknown words (%)"] = 100 * (1 - known / sum(words.values()))
     rows.append(row)
 print(pd.DataFrame(rows).round(2).to_string(index = False))
 

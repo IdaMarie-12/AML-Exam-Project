@@ -1,0 +1,246 @@
+
+================================================================================
+Data
+================================================================================
+Training: (176642, 4)
+Validation: (29672, 4)
+   abstract_id        label  \
+0     24219770    objective   
+1     24219770      methods   
+2     24219770      methods   
+3     24219770      results   
+4     24219770      results   
+5     24219770      results   
+6     24219770  conclusions   
+7     24219770  conclusions   
+8     24219770  conclusions   
+9     24219814   background   
+10    24219814   background   
+11    24219814      methods   
+
+                                                                                         text  sentence_id  
+0   The purpose of this study was to determine the acceptability of peer - and health-prof...            0  
+1   The @-week program taught problem-solving and decision-making skills to activate healt...            1  
+2   The evaluation included a participant and facilitator postprogram questionnaire ; grou...            2  
+3   Participants included @ male veterans with comorbid alcohol dependency , psychiatric a...            3  
+4   The primary outcome was a self-reported improvement in self-management of their condit...            4  
+5                                      There was an improvement in all measures at @ months .            5  
+6   The program resulted in improvements in lifestyle and confidence in self-management fo...            6  
+7                                 Most participants were also accompanied by their partners .            7  
+8   The program is a valuable resource for providing self-management education to veterans...            8  
+9   Repeated courses of intravenous ( IV ) aminoglycosides in cystic fibrosis ( CF ) patie...            0  
+10  Targeting their delivery through the inhaled route during acute pulmonary exacerbation...            1  
+11  Using a randomized crossover trial design , in a pilot study we compared @ days of IV ...            2  
+
+================================================================================
+1. Is the data complete and consistent?
+================================================================================
+split                       training  validation
+sentences                     176642       29672
+abstracts                      15000        2500
+missing_values                     0           0
+labels                             5           5
+repeated_positions                 0           0
+abstract_not_starting_at_0         0           0
+abstract_with_gaps                 0           0
+
+Abstracts in both training and validation: 0
+
+================================================================================
+2. Label distribution
+================================================================================
+             training  validation
+label                            
+background      18402        2925
+objective       13838        2376
+methods         59281        9948
+results         57953        9841
+conclusions     27168        4582 
+
+             training  validation
+label                            
+background       10.4         9.9
+objective         7.8         8.0
+methods          33.6        33.5
+results          32.8        33.2
+conclusions      15.4        15.4
+[figure saved: figures/q1_1_label_distribution.png]
+Always predicting "methods" gives 33.5% validation accuracy.
+
+================================================================================
+3. Length of sentences and abstracts
+================================================================================
+Tokens per sentence
+      training  validation
+0.05       9.0         9.0
+0.25      16.0        16.0
+0.50      24.0        24.0
+0.75      33.0        33.0
+0.90      45.0        46.0
+0.95      55.0        55.0
+0.99      80.0        81.0
+1.00     296.0       258.0
+
+Sentences per abstract
+      training  validation
+0.05       7.0         8.0
+0.25      10.0        10.0
+0.50      11.0        12.0
+0.75      13.0        14.0
+0.90      16.0        16.0
+0.95      17.0        17.0
+0.99      20.0        20.0
+1.00      31.0        27.0
+
+Tokens per sentence by label (training)
+               count  mean   std  min   50%   95%    max
+label                                                   
+background   18402.0  24.3  10.6  2.0  23.0  44.0  157.0
+objective    13838.0  27.3  11.2  2.0  26.0  48.0  124.0
+methods      59281.0  25.2  15.1  2.0  22.0  54.0  194.0
+results      57953.0  30.5  18.6  1.0  26.0  65.0  296.0
+conclusions  27168.0  23.0   9.5  1.0  22.0  40.0  215.0
+[figure saved: figures/q1_1_length.png]
+Sequence length  20: 39.6% of the training sentences are not cut.
+Sequence length  30: 69.3% of the training sentences are not cut.
+Sequence length  40: 85.8% of the training sentences are not cut.
+Sequence length  50: 93.2% of the training sentences are not cut.
+Sequence length  60: 96.6% of the training sentences are not cut.
+Sequence length  80: 99.0% of the training sentences are not cut.
+Sequence length 100: 99.7% of the training sentences are not cut.
+
+================================================================================
+4. how does the label depend on the position?
+================================================================================
+[figure saved: figures/q1_1_label_by_position.png]
+Label shares by relative position (%)
+label              background  objective  methods  results  conclusions
+relative_position                                                      
+0                        48.8       41.4      9.6      0.1          0.1
+1                        28.8       18.6     51.4      1.2          0.0
+2                        11.6        7.3     77.3      3.8          0.0
+3                         3.9        1.7     82.3     12.1          0.0
+4                         1.4        0.4     69.1     28.9          0.1
+5                         0.4        0.1     43.1     56.1          0.2
+6                         0.1        0.0     18.9     80.0          1.0
+7                         0.0        0.0      8.4     86.4          5.2
+8                         0.0        0.0      4.6     66.9         28.5
+9                         0.0        0.0      1.9     11.8         86.3
+Label of the next sentence (columns), given the label of this sentence (rows), in %
+label        background  objective  methods  results  conclusions  (end)
+label                                                                   
+background         58.4       10.0     29.7      1.9          0.0    0.0
+objective           1.7       31.9     65.1      1.3          0.1    0.0
+methods             0.0        0.1     75.2     22.9          1.4    0.4
+results             0.0        0.0      0.0     75.7         24.1    0.2
+conclusions         0.0        0.0      0.6      0.0         45.4   53.9
+
+Label of the first and the last sentence of an abstract (%)
+             first  last
+label                   
+background    49.2   0.0
+objective     50.1   0.0
+methods        0.5   1.6
+results        0.0   0.8
+conclusions    0.1  97.6
+
+================================================================================
+5. Which preprocessing has already been applied?
+================================================================================
+contains a digit (0-9)                  0.00
+contains @                             50.98
+contains an upper-case letter          99.53
+contains a non-ASCII character          0.00
+space before the final full stop       99.43
+no space before the final full stop     0.27
+space after an opening bracket         38.82
+no space after an opening bracket       0.00
+does not end with . ? or !              0.23
+starts with a lower-case letter         0.29
+fewer than 3 tokens                     0.07
+(% of the training sentences)
+Most frequent tokens containing @: [('@', 242581), ('@-@', 10587), ('-@', 8728), ('@/@', 2888), ('@,@', 2233), ('@-month', 1637), ('@-week', 1616), ('NCT@', 1232), ('@-year', 1118), ('@:@', 1067), ('T@', 1054), ('@mg', 876), ('@-day', 865), ('IL-@', 859), ('CD@', 781), ('+@', 748), ('HbA@c', 710), ('@months', 548), ('@weeks', 533), ('D@', 431)]
+
+Very short 'sentences':
+text
+@ .                  13
+NCT@ .               12
+None .                9
+Laboratory .          6
+Community .           4
+Intervention .        4
+N/A .                 4
+Cross-sectional .     3
+Participants .        2
+@b .                  2
+
+Sentences that start with a lower-case letter:
+ - deanxit was prescribed for oral administration , @ tablet in every morning and lunchtime each day .
+ - in vitro , healthy donor peripheral blood mononuclear cells , purified B cells , monocytes , natural killer ( NK ) cells , or combinations t
+ - at @ time points , named before acupuncture , in @ min , @ min .
+ - cN@ patients with PTC treated either with TTx or TTx + pCCND showed a similar outcome .
+ - and Clostridium Cluster XIVa in the faecal microbiota ( P < @ ) .
+Text              : ['Pain', 'fell', 'by', '@', '%', '(', 'p', '<', '@', ')', 'in', '@', 'patients', '.']
+Keras default     : ['patients', 'pain', 'p', 'in', 'fell', 'by']
+Keras 'lower'     : ['@', 'patients', 'pain', 'p', 'in', 'fell', 'by', '<', '.', ')', '(', '%']
+sklearn default   : ['by', 'fell', 'in', 'pain', 'patients']
+sklearn \S+       : ['%', '(', ')', '.', '<', '@', 'by', 'fell', 'in', 'p', 'pain', 'patients']
+
+================================================================================
+6. Vocabulary
+================================================================================
+Different words in the training data: 69,126(36.7% occur only once)
+ vocabulary_size  training unknown words (%)  validation unknown words (%)
+            1000                       20.50                         20.47
+            2000                       14.43                         14.40
+            5000                        7.98                          8.16
+           10000                        4.51                          4.96
+           20000                        2.19                          3.03
+           30000                        1.22                          2.35
+           69126                        0.00                          1.54
+
+================================================================================
+7. Sentences that appear verbatim in both training and validation
+================================================================================
+Validation sentences that also appear in the training data: 321 of 29672 (1.08%)
+Abstracts affected: 263 of 2500
+
+The most frequent ones:
+text
+This study is registered with ClinicalTrials.gov , number NCT@ .    14
+This trial is registered with ClinicalTrials.gov , number NCT@ .     9
+This trial was registered at clinicaltrials.gov as NCT@ .            7
+Randomized controlled trial .                                        6
+The study is registered with ClinicalTrials.gov , number NCT@ .      5
+Analyses were by intention to treat .                                5
+Academic medical center .                                            4
+The primary end point was progression-free survival .                4
+Therapeutic study , level III .                                      3
+All statistical tests were two-sided .                               3
+
+Share of the validation sentences of each label that are in the training data (%):
+label
+background     0.27
+objective      0.08
+methods        1.94
+results        0.60
+conclusions    1.29
+
+Their length in tokens:
+count    321.0
+mean       8.8
+std        6.1
+min        2.0
+25%        5.0
+50%        8.0
+75%       10.0
+max       61.0
+Copying the training label is right for 95.0% of these sentences.
+17 of these 234 sentences have more than one label in the training data, e.g.:
+label                                                conclusions  methods  objective  results
+text                                                                                         
+@ ) .                                                          2        1          0        4
+A total of @ participants were randomized .                    0        1          0        1
+A total of @ patients were enrolled in this study .            0        1          0        1
+Adverse events were monitored .                                0        1          1        0
+Both treatments were well tolerated .                          2        0          0        4

@@ -1,0 +1,6 @@
+# Packages to be installed
+tensorflow
+scikit-learn
+pandas
+matplotlib
+pyarrow

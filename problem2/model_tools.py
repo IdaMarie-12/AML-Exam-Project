@@ -20,13 +20,13 @@ def add_position(df):
     return df
 
 def overall_scores(truth, predictions):
-    """ Macro F1 (ised to choose models) and accuracy. """
+    """ Macro F1 (used to choose models) and accuracy. """
     return {
         "macro F1": f1_score(truth, predictions, labels = LABELS, average = "macro"),
         "accuracy": accuracy_score(truth, predictions),
     }
 
 def class_scores(truth, predictions):
-    """ Precision, recall and F1 for each labels. """
+    """ Precision, recall and F1 for each label. """
     precision, recall, f1, n = precision_recall_fscore_support(truth, predictions, labels = LABELS, zero_division = 0)
     return pd.DataFrame({"precision": precision, "recall": recall, "F1": f1, "sentences": n}, index = LABELS)

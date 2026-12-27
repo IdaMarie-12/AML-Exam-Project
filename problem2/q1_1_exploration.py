@@ -88,7 +88,8 @@ fig, axes = plt.subplots(1, 2, figsize = (11, 3.8))
 for name, df in splits.items():
     axes[0].hist(df["n_tokens"].clip(upper = 100), bins = np.arange(0, 102, 2), density = True, histtype = "step", linewidth = 1.8, color = SPLIT_COLORS[name], label = name)
     axes[1].hist(abstract_lengths[name], bins = np.arange(0.5, 32.5), density = True, histtype = "step", linewidth = 1.8, color = SPLIT_COLORS[name], label = name)
-axes[0].set_xlabel("Tokens per sentence")
+# Capping the plotted tail makes the main sentence-length distribution easier to compare.
+axes[0].set_xlabel("Tokens per sentence (longer than 100 shown as 100)")
 axes[1].set_xlabel("Sentences per abstract")
 for ax in axes: 
     ax.set_ylabel("Density")
@@ -150,7 +151,7 @@ checks = {
     "contains a non-ASCII character": ~text.map(str.isascii),
     "space before the final full stop": text.str.endswith(" ."),
     "no space before the final full stop": text.str.contains(r"[^ ]\.$"),
-    "space after an opening bracket": text.str.contains(r"\(", regex = True),
+    "space after an opening bracket": text.str.contains(r"\( ", regex = True),
     "no space after an opening bracket": text.str.contains(r"\([^ ]", regex = True),
     "does not end with . ? or !": ~text.str.contains(r"[.?!]$"),
     "starts with a lower-case letter": text.str.contains(r"^[a-z]"),
@@ -200,7 +201,7 @@ train_words = Counter(token for sentence in train["text"].str.lower() for token 
 val_words = Counter(token for sentence in val["text"].str.lower() for token in sentence.split())
 ranked = [word for word, count in train_words.most_common()]
 once = sum(count == 1 for count in train_words.values())
-print(f"Different words in the training data: {len(ranked):,}" f"({once / len(ranked):.1%} occur only once)")
+print(f"Different words in the training data: {len(ranked):,} " f"({once / len(ranked):.1%} occur only once)")
 
 rows = []
 for size in [1000, 2000, 5000, 10000, 20000, 30000, len(ranked)]:

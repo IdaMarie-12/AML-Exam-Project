@@ -189,7 +189,7 @@ sklearn \S+       : ['%', '(', ')', '.', '<', '@', 'by', 'fell', 'in', 'p', 'pai
 ================================================================================
 6. Vocabulary
 ================================================================================
-Different words in the training data: 69,126(36.7% occur only once)
+Different words in the training data: 69,126 (36.7% occur only once)
  vocabulary_size  training unknown words (%)  validation unknown words (%)
             1000                       20.50                         20.47
             2000                       14.43                         14.40

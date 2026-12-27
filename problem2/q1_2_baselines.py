@@ -35,6 +35,7 @@ def fit_and_score(model):
 
 def show_results(results, name):
     """ Print the experiments with the best first, save them and return the best row. """
+    # Macro F1 weights each label equally, so smaller classes matter during model selection.
     results = pd.DataFrame(results).sort_values("macro F1", ascending = False)
     print(results.round(4).to_string(index = False))
     results.to_csv(RESULTS / f"{name}.csv", index = False)
@@ -49,14 +50,15 @@ majority = y_train.value_counts().index[0]
 reference = overall_scores(y_val, np.full(len(y_val), majority))
 print(f"Always '{majority}': macro F1 {reference['macro F1']:.4f}, " f"accuracy {reference['accuracy']:.4f}")
 
-# 0.a. Position only
-heading("(0.a.) Position only")
+# (i) Position only
+heading("(i) Position only")
 
 position_sets = {
     "from the start": ["position"],
     "whole abstract": ["position", "from_end", "relative"],
 }
 
+# Trees can split on position thresholds, capturing changes in label proportions across an abstract.
 def position_model(features, max_leaf_nodes):
     return Pipeline([
         ("features", ColumnTransformer([("position", "passthrough", features)])),
@@ -71,15 +73,17 @@ for feature_name, features in position_sets.items():
 best = show_results(results, "q1_2_position_experiments")
 best_position = position_model(position_sets[best["position"]], int(best["max_leaf_nodes"]))
 
-# 0.b. Words only
-heading("(0.b.) Words only")
+# (ii) Words only
+heading("(ii) Words only")
 
 token_patterns = {"without @ and punctuation": r"(?u)\b\w\w+\b", "with @ and punctuation": r"\S+"}
 
 def tfidf(tokens, ngrams):
+    # Excluding singleton terms reduces noise from one-off words in the training data.
     return TfidfVectorizer(token_pattern = token_patterns[tokens], ngram_range = (1, ngrams), min_df = 2, sublinear_tf = True)
 
 def words_model(tokens, ngrams, C):
+    # Linear SVMs work well with sparse, high-dimensional TF-IDF features.
     return Pipeline([
         ("features", ColumnTransformer([("words", tfidf(tokens, ngrams), "text")])),
         ("svm", svm.LinearSVC(C = C, random_state = SEED)),
@@ -94,8 +98,8 @@ for tokens in token_patterns:
 best_text = show_results(results, "q1_2_words_experiments")
 best_words = words_model(best_text["tokens"], int(best_text["ngrams"]), float(best_text["C"]))
 
-# 0.c. Combined position and words
-heading("(0.c.) Combined position and words")
+# (iii) Combined position and words
+heading("(iii) Combined position and words")
 onehot_sets = {
     "from the start": ["position"],
     "whole abstract": ["position", "from_end"],
@@ -105,6 +109,7 @@ def combined_model(position, C):
     return Pipeline([
         ("features", ColumnTransformer([
             ("words", tfidf(best_text["tokens"], int(best_text["ngrams"])), "text"),
+            # One-hot encoding avoids assuming discrete positions are equally spaced.
             ("position", OneHotEncoder(handle_unknown = "ignore"), onehot_sets[position]),
         ])),
         ("svm", svm.LinearSVC(C = C, random_state = SEED)),

@@ -97,7 +97,7 @@ Kept for the next step: Adam 0.001
 Macro F1: [0.748  0.7416 0.7513]
 Mean 0.7469, difference between highest and lowest 0.0097
 
-All 21 settings took 24 minutes to train. 
+All 17 settings took 20 minutes to train. 
 [figure saved: figures/q2_1_all_experiments.png]
 
 ================================================================================
@@ -125,8 +125,8 @@ accuracy            0.8346
 val loss            0.4492
 training accuracy   0.8025
 best epoch          1.0000
-seconds per epoch  55.7189
-seconds           167.1568
+seconds per epoch  56.1900
+seconds           168.5700
 
              precision  recall     F1  sentences
 background       0.584   0.738  0.652       2925

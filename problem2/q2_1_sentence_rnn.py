@@ -192,6 +192,7 @@ print("Macro F1:", np.round(seeds, 4))
 print(f"Mean {np.mean(seeds):.4f}, difference between highest and lowest {max(seeds) - min(seeds):.4f}")
 
 experiments = pd.DataFrame(all_results).sort_values("macro F1", ascending = False)
+experiments = experiments.drop_duplicates(subset = ["macro F1", "seconds"])
 experiments.to_csv(RESULTS / "q2_1_experiments.csv", index = False)
 print(f"\nAll {len(experiments)} settings took {experiments["seconds"].sum() / 60:.0f} minutes to train. ")
 

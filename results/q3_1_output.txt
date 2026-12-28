@@ -1,0 +1,137 @@
+
+================================================================================
+(i) The medical area: Mental health
+================================================================================
+The whole file: 18,041 abstracts, 88,034 sections
+Mental health: 1,494 abstracts, 7,227 sections
+
+The most frequent topics from my list (an abstract can have several)
+mesh_major
+Anxiety                             376
+Depression                          298
+Stress, Psychological               232
+Major Depressive Disorder           131
+Schizophrenia                       114
+Mental Health                        85
+Stress Disorders, Post-Traumatic     83
+Mental Disorders                     82
+Psychological Distress               56
+Psychotic Disorders                  52
+Anxiety Disorders                    52
+Bipolar Disorder                     46
+
+================================================================================
+(ii) How many abstracts?
+================================================================================
+ abstracts  95% interval +/-
+       250            0.0206
+       500            0.0149
+      1000            0.0109
+      1500            0.0078
+      2000            0.0075
+I use all suitable abstracts in the area, because predictions are fast and more abstracts give a more precise result.
+
+================================================================================
+(iii) From headings to labels
+================================================================================
+             sections  share (%)
+label                           
+background        900       12.5
+objective         879       12.2
+methods          1796       24.9
+results          1461       20.2
+conclusions      1589       22.0
+outside           475        6.6
+unclear           127        1.8
+
+Different headings in the area: 241
+Sections with one of the five labels: 6,625 of 7,227 (91.7%)
+
+The most frequent headings in 'outside':
+heading
+TRIAL REGISTRATION                         298
+CLINICAL TRIAL REGISTRATION                 30
+TRIAL REGISTRATION NUMBER                   24
+FUNDING                                     22
+CLINICALTRIALS                              15
+CLINICAL TRIAL REGISTRATION INFORMATION     10
+REGISTRATION                                 9
+PLAIN LANGUAGE SUMMARY                       7
+CLINICAL TRIAL NUMBER                        6
+CLINICAL TRIAL REGISTRATION NUMBER           5
+PATIENT OR PUBLIC CONTRIBUTION               4
+ETHICS AND DISSEMINATION                     4
+
+The most frequent headings in 'unclear':
+heading
+UNLABELLED                   16
+BACKGROUND AND HYPOTHESIS    11
+BACKGROUND AND OBJECTIVES     7
+BACKGROUND AND AIMS           6
+BACKGROUND AND PURPOSE        5
+OUTCOMES                      5
+ABSTRACT                      4
+BACKGROUND/OBJECTIVES         4
+FUTURE WORK                   4
+BACKGROUND AND AIM            4
+WHAT IS NEW                   4
+IMPACT                        3
+
+NLM has a category for 4,045 of my mapped sections. It agrees with my label for 99.9%.
+The most frequent disagreements (heading, my label, NLM):
+heading     label       nlm_category
+IMPORTANCE  background  OBJECTIVE       3
+
+Abstracts left out because of an unclear section: 110 of 1,494 (7.4%)
+Final share of the sections that is kept: 6,223 of 7,227 (86.1%)
+
+================================================================================
+(iv) Sentences in the format of the training data
+================================================================================
+Test on the validation data: 99.6% of the sentences get exactly the same tokens
+Sentence splitting: 99.7% of my splits are correct, and 99.5% of the true splits are found
+
+My 2026 test set: 1,384 abstracts, 17,508 sentences
+
+Example, abstract 38009702, METHODS
+Before: Data were analysed using multiple linear regression. Six hypothesised baseline participant and parent factors were tested as possible moderators of treatment effect on end-of-treatment and follow-up percentage of median 
+After : Data were analysed using multiple linear regression . || Six hypothesised baseline participant and parent factors were tested as possible moderators of treatment effect on end-of-treatment and follow-up percentage of med
+
+================================================================================
+(v) Does it look like the training data?
+================================================================================
+                                               training  2026
+sentences per abstract, median                     11.0  12.0
+tokens per sentence, median                        24.0  23.0
+tokens per sentence, 95%                           55.0  52.0
+sentences with a digit (%)                          0.0   0.0
+sentences with @ (%)                               51.0  42.9
+sentences with non-ASCII (%)                        0.0   0.0
+ends with a space and a full stop (%)              99.4  99.8
+fewer than 3 tokens (%)                             0.1   0.0
+first sentence is background or objective (%)      99.4  99.7
+last sentence is conclusions (%)                   97.6  99.3
+
+Label distribution (%)
+             training  2026
+label                      
+background       10.4  12.0
+objective         7.8   7.4
+methods          33.6  33.5
+results          32.8  30.1
+conclusions      15.4  17.0
+
+The most frequent orders of labels in 2026
+label
+background > methods > results > conclusions                37.8
+objective > methods > results > conclusions                 36.7
+background > objective > methods > results > conclusions    23.3
+background > methods > conclusions                           0.7
+objective > background > methods > results > conclusions     0.5
+background > methods                                         0.4
+
+The shortest sentences (possible splitting errors)
+text
+Outpatient .    2
+Reg .           1
+[figure saved: figures/q3_1_comparison.png]

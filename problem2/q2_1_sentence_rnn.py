@@ -123,7 +123,7 @@ def run_experiment(s):
 
     return json.loads(file.read_text())
 
-all_results = {}
+all_results = []
 
 def compare(step, title, options, best):
     """ Test the options (change to the best settings so far), plot them and rerun the new best settings. """
@@ -134,7 +134,7 @@ def compare(step, title, options, best):
         run = run_experiment(s)
         histories[label] = run["history"]
         rows.append({"option": label, **run["results"]})
-        all_results[json.dumps(s)] = {"step": step, "option": label, **s, **run["results"]}
+        all_results.append({"step": step, "option": label, **s, **run["results"]})
         print(f"{label:28s} macro F1 {run["results"]["macro F1"]:.4f} ({run["results"]["seconds"]:.0f} s)", flush = True)
 
     table = pd.DataFrame(rows)
@@ -153,10 +153,8 @@ best = START
 best = compare("Step 1", "LSTM or GRU, one or two directions", {
     "LSTM": {"cell": "LSTM", "bidirectional": False},
     "GRU": {"cell": "GRU", "bidirectional": False},
-    "LSTM (bidirectional)": {"cell": "LSTM", "bidirectional": False},
-    "GRU (bidirectional)": {"cell": "GRU", "bidirectional": False},
-    "Biderectional LSTM": {"cell": "LSTM", "bidirectional": True},
-    "Biderectional GRU": {"cell": "GRU", "bidirectional": True},
+    "Bidirectional LSTM": {"cell": "LSTM", "bidirectional": True},
+    "Bidirectional GRU": {"cell": "GRU", "bidirectional": True},
 }, best)
 
 best = compare("Step 2", "number of units", {
@@ -193,12 +191,12 @@ seeds = [run_experiment({**best, "seed": seed})["results"]["macro F1"] for seed 
 print("Macro F1:", np.round(seeds, 4))
 print(f"Mean {np.mean(seeds):.4f}, difference between highest and lowest {max(seeds) - min(seeds):.4f}")
 
-experiments = pd.DataFrame(all_results.values()).sort_values("macro F1", ascending = False)
+experiments = pd.DataFrame(all_results).sort_values("macro F1", ascending = False)
 experiments.to_csv(RESULTS / "q2_1_experiments.csv", index = False)
 print(f"\nAll {len(experiments)} settings took {experiments["seconds"].sum() / 60:.0f} minutes to train. ")
 
 # All experiments in one figure, in order thet were run
-ordered = pd.DataFrame(all_results.values()).iloc[::-1]
+ordered = pd.DataFrame(all_results).iloc[::-1]
 fig, ax = plt.subplots(figsize = (8, 6))
 ax.plot(ordered["macro F1"], ordered["step"] + ": " + ordered["option"], "o")
 ax.set_xlabel("Macro F1 (validation)")

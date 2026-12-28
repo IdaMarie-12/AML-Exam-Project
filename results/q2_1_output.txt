@@ -14,20 +14,16 @@ Step 1. LSTM or GRU, one or two directions
 ================================================================================
 LSTM                         macro F1 0.7298 (40 s)
 GRU                          macro F1 0.7091 (38 s)
-LSTM (bidirectional)         macro F1 0.7298 (40 s)
-GRU (bidirectional)          macro F1 0.7091 (38 s)
-Biderectional LSTM           macro F1 0.7442 (44 s)
-Biderectional GRU            macro F1 0.7367 (41 s)
+Bidirectional LSTM           macro F1 0.7442 (44 s)
+Bidirectional GRU            macro F1 0.7367 (41 s)
 
-              option  macro F1  accuracy  val loss  training accuracy  best epoch  seconds per epoch  seconds
-                LSTM    0.7298    0.8041    0.5394             0.8273           2            10.0992  40.3969
-                 GRU    0.7091    0.7908    0.5658             0.8141           2             9.4054  37.6217
-LSTM (bidirectional)    0.7298    0.8041    0.5394             0.8273           2            10.0992  40.3969
- GRU (bidirectional)    0.7091    0.7908    0.5658             0.8141           2             9.4054  37.6217
-  Biderectional LSTM    0.7442    0.8128    0.5022             0.7488           1            14.6167  43.8500
-   Biderectional GRU    0.7367    0.8080    0.5118             0.7420           1            13.7523  41.2568
+            option  macro F1  accuracy  val loss  training accuracy  best epoch  seconds per epoch  seconds
+              LSTM    0.7298    0.8041    0.5394             0.8273           2            10.0992  40.3969
+               GRU    0.7091    0.7908    0.5658             0.8141           2             9.4054  37.6217
+Bidirectional LSTM    0.7442    0.8128    0.5022             0.7488           1            14.6167  43.8500
+ Bidirectional GRU    0.7367    0.8080    0.5118             0.7420           1            13.7523  41.2568
 [figure saved: figures/q2_1_step_1.png]
-Kept for the next step: Biderectional LSTM
+Kept for the next step: Bidirectional LSTM
 
 ================================================================================
 Step 2. number of units
@@ -101,7 +97,7 @@ Kept for the next step: Adam 0.001
 Macro F1: [0.748  0.7416 0.7513]
 Mean 0.7469, difference between highest and lowest 0.0097
 
-All 17 settings took 20 minutes to train. 
+All 21 settings took 24 minutes to train. 
 [figure saved: figures/q2_1_all_experiments.png]
 
 ================================================================================
@@ -129,8 +125,8 @@ accuracy            0.8346
 val loss            0.4492
 training accuracy   0.8025
 best epoch          1.0000
-seconds per epoch  66.7616
-seconds           200.2847
+seconds per epoch  55.7189
+seconds           167.1568
 
              precision  recall     F1  sentences
 background       0.584   0.738  0.652       2925

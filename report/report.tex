@@ -1,0 +1,143 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{fancyhdr}   % name, username and page number on every page
+\usepackage{lastpage}   % total number of pages
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Information for the front page ----------
+\newcommand{\myname}{Ida Marie Thyssen}
+\newcommand{\myusername}{idthy}
+\newcommand{\charcount}{XX,XXX}   % TODO: fill in before hand-in (max 72,000)
+
+% ---------- Header and footer (exam rules 4 and 5) ----------
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\myname{} (\myusername)}
+\rhead{DS807: Applied Machine Learning}
+\cfoot{\thepage{} of \pageref*{LastPage}}
+
+% ---------- Small helpers ----------
+\graphicspath{{figures/}}
+\setcounter{secnumdepth}{0}   % no automatic numbers: the headings use the exam's own numbers
+\setcounter{tocdepth}{3}      % show 1.1, 1.2 ... in the table of contents
+\newcommand{\checkbox}{$\square$}
+\newcommand{\checkedbox}{$\boxtimes$}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}    % \file{q1_1_output.txt}, no need to escape _
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}     % allows a pasted minus sign
+
+\begin{document}
+
+% ==================== Front page (does not count) ====================
+\begin{center}
+    {\LARGE Exam Paper\par}
+    \vspace{0.3cm}
+    {\Large DS807: Applied Machine Learning\par}
+    \vspace{0.3cm}
+    {\large Winter 2026/27\par}
+    \vspace{0.8cm}
+    {\large \myname, \myusername\par}
+    \vspace{0.3cm}
+    29 January 2027
+\end{center}
+
+\vspace{0.5cm}
+\noindent\textbf{Number of characters:} \charcount{} including spaces. Each figure counts as 200 characters.
+
+\medskip
+\noindent\textbf{Responsibility:} I have worked alone and am responsible for all parts of the report and the code.
+
+\vspace{0.5cm}
+\tableofcontents
+\clearpage
+
+% ==================== Problem 1 ====================
+\section{Problem 1: Fungi Recognition -- Can We Trust the App?}
+
+\subsection{Question 1: Know Your Data Before You Model It}
+\subsubsection{Choice of metadata fields}
+\subsubsection{1.1 Validation Design and Leakage}
+\subsubsection{1.2 Where and When Instead of What}
+
+\subsection{Question 2: Deep Learning on the Photos}
+\subsubsection{2.1 CNN Training and Model Selection}
+\subsubsection{2.2 A Model for the Phone}
+\subsubsection{2.3 From Photos to Observations, and Adding Metadata}
+\subsubsection{2.4 Final Evaluation on the Test Data}
+
+\subsection{Question 3: Can the App Be Trusted?}
+\subsubsection{3.1 The Cost of a Mistake}
+\subsubsection{3.2 What Does the Model Look At?}
+
+% ==================== Problem 2 ====================
+\clearpage
+\section{Problem 2: Skimming the Medical Evidence -- Sequential Sentence Classification}
+
+\subsection{Question 1: Data Exploration and Baselines}
+\subsubsection{1.1 Data Exploration}
+
+% ----- Example of a figure: remove the % signs and put the file in figures/ -----
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{q1_1_label_distribution.png}
+%     \caption{Share of sentences with each label. Script: \file{q1_1_exploration.py}.}
+%     \label{fig:p2_label_distribution}
+% \end{figure}
+% In the text: Figure~\ref{fig:p2_label_distribution} shows ...
+
+\subsubsection{1.2 What vs.\ Where}
+
+% ----- Example of a table -----
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Baselines on the validation data. Script: \file{q1_2_baselines.py}.}
+%     \label{tab:p2_baselines}
+%     \begin{tabular}{lrr}
+%         \toprule
+%         Baseline & Macro F1 & Accuracy \\
+%         \midrule
+%         Position only & 0.641 & 71.2\% \\
+%         Words only    & 0.775 & 84.4\% \\
+%         Combined      & 0.842 & 89.6\% \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+\subsection{Question 2: RNN Models -- A Sentence Alone vs.\ a Sentence in Context}
+\subsubsection{2.1 Sentence-Level RNN}
+\subsubsection{2.2 Context Matters}
+\subsubsection{2.3 Is the Model Reading or Counting?}
+
+\subsection{Question 3: Ten Years Later -- Does It Still Work?}
+\subsubsection{3.1 Your Own 2026 Test Set}
+\subsubsection{3.2 The Generalization Gap}
+
+% ==================== References (do not count) ====================
+\clearpage
+\nocite{*}   % TODO: delete this line when you use \cite{...} in the text
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% ==================== Appendix (does not count) ====================
+\clearpage
+\appendix
+
+\section{Appendix A: Use of Generative AI}
+% TODO: which tool, for what, where in the report and code, how and why.
+
+\section{Appendix B: Which Script Produces Each Result}
+% TODO: one row per script, for both problems.
+
+\section{Appendix C: Additional Figures and Tables}
+
+\end{document}

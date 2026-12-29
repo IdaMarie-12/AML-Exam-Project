@@ -254,6 +254,15 @@ for name, df in sets.items():
     print(f"{name:20s} {(where[wrong.index] == 'only background').mean():.1%} of the wrong objective predictions are in abstracts without an objective section")
 print(pd.DataFrame(rows).round(1).to_string(index = False))
 
+# (e) Confusions between background and objective
+start = ["background", "objective"]
+print("\n(e) Confusions between background and objective, context model")
+for name, df in [("original test", test), ("2026", mine)]:
+    errors = df[df[BEST] != df["label"]]
+    between = (errors["label"].isin(start) & errors[BEST].isin(start)).mean()
+    as_background = (df.loc[df["label"] == "objective", BEST] == "background").mean()
+    print(f"{name}: {between:.1%} of all errors, and {as_background:.1%} of the objective sentences are called background")
+
 columns = ["abstract_id", "sentence_id", "label", *NAMES]
 test[columns].to_csv(RESULTS / "q3_2_predictions_test.csv", index = False)
 mine[columns].to_csv(RESULTS / "q3_2_predictions_2026.csv", index = False)

@@ -154,3 +154,7 @@ original test        84.6% of the wrong objective predictions are in abstracts w
   2026 other areas only background                    41.6       79.9
   2026 other areas  only objective                    35.4       52.9
   2026 other areas            both                    23.0       85.8
+
+(e) Confusions between background and objective, context model
+original test: 47.4% of all errors, and 37.8% of the objective sentences are called background
+2026: 61.3% of all errors, and 45.9% of the objective sentences are called background

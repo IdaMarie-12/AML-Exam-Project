@@ -136,6 +136,7 @@ for n in [1, 2, 3]:
     print("Labels left (%):", (new["label"].value_counts(normalize = True).reindex(LABELS) * 100).round(1).to_dict())
     print("\nMacro F1 for the sentences that are left")
     print(table.round(3).to_string())
+    print("Original F1 for objective, position model:", round(f1_per_class(new["label"], same).loc["objective", "position"], 3))
     experiment = f"B. Remove first {n}"
     class_changes[experiment] = f1_per_class(new["label"], predictions) - f1_per_class(new["label"], same)
     print("\nChange in F1 for each class")

@@ -1,0 +1,156 @@
+
+================================================================================
+1. The test sets
+================================================================================
+The rules give the same 2026 test set as in Question 3.1: True
+original test         2,500 abstracts  29,578 sentences
+2026 mental health    1,384 abstracts  17,508 sentences
+2026 other areas      2,500 abstracts  32,546 sentences
+Mental health in the original test set: 153 abstracts
+
+================================================================================
+2. All models on both test sets
+================================================================================
+Macro F1 and accuracy. The 95% interval is for the difference in macro F1
+                         validation  original test   2026  difference  95% low  95% high  accuracy, original  accuracy, 2026
+model                                                                                                                       
+position                      0.641          0.643  0.669       0.027    0.016     0.037               0.710           0.747
+words                         0.775          0.766  0.781       0.015    0.004     0.028               0.834           0.855
+combined                      0.842          0.840  0.840       0.001   -0.010     0.011               0.892           0.905
+sentence RNN                  0.771          0.759  0.787       0.028    0.017     0.039               0.824           0.855
+context: before               0.839          0.834  0.835       0.000   -0.011     0.011               0.888           0.906
+context: before + after       0.857          0.854  0.846      -0.008   -0.018     0.002               0.907           0.915
+
+F1 per class, original test set
+             position  words  combined  sentence RNN  context: before  context: before + after
+background      0.454  0.636     0.755         0.637            0.762                    0.772
+objective       0.437  0.616     0.645         0.610            0.631                    0.654
+methods         0.736  0.909     0.932         0.900            0.935                    0.948
+results         0.755  0.892     0.928         0.882            0.922                    0.943
+conclusions     0.831  0.776     0.939         0.767            0.921                    0.953
+
+F1 per class, 2026
+             position  words  combined  sentence RNN  context: before  context: before + after
+background      0.582  0.669     0.775         0.697            0.784                    0.784
+objective       0.350  0.561     0.578         0.576            0.537                    0.558
+methods         0.780  0.939     0.959         0.939            0.967                    0.973
+results         0.793  0.918     0.948         0.913            0.948                    0.961
+conclusions     0.841  0.818     0.942         0.812            0.937                    0.953
+
+Difference in F1 per class
+             position  words  combined  sentence RNN  context: before  context: before + after
+background      0.128  0.033     0.020         0.060            0.022                    0.012
+objective      -0.087 -0.055    -0.067        -0.034           -0.094                   -0.096
+methods         0.044  0.031     0.027         0.039            0.032                    0.026
+results         0.038  0.026     0.019         0.030            0.026                    0.018
+conclusions     0.010  0.042     0.003         0.045            0.016                    0.001
+
+Precision, recall and F1 of the context model, original test
+             precision  recall     F1  sentences
+background       0.731   0.818  0.772       3077
+objective        0.746   0.582  0.654       2333
+methods          0.932   0.963  0.948       9884
+results          0.950   0.937  0.943       9713
+conclusions      0.958   0.948  0.953       4571
+
+Precision, recall and F1 of the context model, 2026
+             precision  recall     F1  sentences
+background       0.741   0.832  0.784       2102
+objective        0.656   0.486  0.558       1291
+methods          0.970   0.977  0.973       5871
+results          0.953   0.969  0.961       5265
+conclusions      0.962   0.945  0.953       2979
+[figure saved: figures/q3_2_gap.png]
+
+================================================================================
+3. Vocabulary drift
+================================================================================
+          test set  unknown to the RNN (%)  never in the training data (%)
+     original test                    3.02                            1.55
+2026 mental health                    3.42                            1.98
+  2026 other areas                    4.00                            2.49
+
+The most frequent words in 2026 that never occur in the training data (number of abstracts)
+mental health  @- (44), trkiye (19), esketamine (18), covid-@ (17), f@,@ (17), -based (15), preregistered (12), chictr@ (12), psilocybin (10), pleasure (10), underexplored (10), tacs (10), reflexive (9), caps-@ (9), pcl-@ (9), inventory-state (9), stai-i (8), mandala (8), vr-based (8), @+ (7), scale-state (7), scared (7), non-suicidal (7), -a (7), co-designed (7)
+other areas    @- (60), covid-@ (34), nct@. (34), -based (26), chictr@ (16), sars-cov-@ (15), semaglutide (14), cd@+ (13), underexplored (10), dysfunction-associated (9), espb (9), atezolizumab (9), optimizes (8), outperforming (8), milligram (8), wechat (8), esketamine (8), photobiomodulation (8), https://clinicaltrials.gov/study/nct@ (8), @+ (8), time-restricted (8), ciprofol (8), steatotic (7), ascvd (7), evt (7)
+
+Accuracy of the context: before + after model, by the share of unknown words in the sentence
+unknown words  share, original test (%)  accuracy, original test (%)  share, 2026 (%)  accuracy, 2026 (%)
+         none                      54.2                         91.5             49.3                92.1
+         0-5%                      21.2                         90.9             22.8                91.5
+        5-10%                      17.0                         89.4             19.5                91.2
+     over 10%                       7.6                         87.5              8.4                89.4
+
+================================================================================
+4. Structure and length
+================================================================================
+                              original test  2026 mental health  2026 other areas
+sentences per abstract, mean         11.831              12.650            13.018
+tokens per sentence, mean            26.538              26.179            26.645
+has a background section (%)         51.440              62.789            64.600
+has an objective section (%)         62.760              60.910            58.360
+macro F1, position only               0.643               0.669             0.682
+The position model only sees the structure, so its score shows how much the structure has changed.
+
+Macro F1 of the context: before + after model, by the length of the abstract (sentences)
+sentences  abstracts, original test  macro F1, original test  abstracts, 2026  macro F1, 2026
+      1-9                       535                    0.849              176           0.851
+    10-12                      1048                    0.847              575           0.846
+    13-15                       640                    0.856              416           0.833
+   16-100                       277                    0.860              217           0.850
+
+================================================================================
+5. Time or medical area?
+================================================================================
+Macro F1 with the 95% uncertainty
+       time          area  abstracts  words  +/- words  combined  +/- combined  sentence RNN  +/- sentence RNN  context: before + after  +/- context: before + after
+before 2017   other areas       2347  0.768      0.007     0.840         0.006         0.761             0.007                    0.855                        0.007
+before 2017 mental health        153  0.737      0.027     0.830         0.026         0.737             0.027                    0.835                        0.024
+       2026   other areas       2500  0.799      0.006     0.854         0.006         0.803             0.006                    0.870                        0.006
+       2026 mental health       1384  0.781      0.009     0.840         0.008         0.787             0.009                    0.846                        0.008
+
+F1 per class of the context: before + after model
+             other areas, before 2017  mental health, before 2017  other areas, 2026  mental health, 2026
+background                      0.772                       0.764              0.816                0.784
+objective                       0.659                       0.567              0.635                0.558
+methods                         0.947                       0.948              0.972                0.973
+results                         0.943                       0.949              0.966                0.961
+conclusions                     0.953                       0.949              0.961                0.953
+[figure saved: figures/q3_2_time_and_area.png]
+
+================================================================================
+6. Noise from the label mapping
+================================================================================
+(a) Macro F1 when background and objective are one class
+                  model  original test  2026  difference  difference with five labels
+               position          0.773 0.798       0.025                        0.027
+                  words          0.856 0.888       0.032                        0.015
+               combined          0.938 0.953       0.015                        0.001
+           sentence RNN          0.852 0.889       0.037                        0.028
+        context: before          0.936 0.957       0.021                        0.000
+context: before + after          0.953 0.967       0.013                       -0.008
+
+(b) Background sentences that read like an aim
+original test        16.9% of the background sentences. The context model calls 41.2% of these objective
+2026 mental health   16.1% of the background sentences. The context model calls 49.7% of these objective
+2026 other areas     16.8% of the background sentences. The context model calls 41.6% of these objective
+
+(c) Macro F1 in 2026 for abstracts with only standard headings, and for the others
+              headings  abstracts  position  words  combined  sentence RNN  context: before  context: before + after
+only standard headings        718     0.675  0.760     0.822         0.769            0.813                    0.829
+        other headings        666     0.663  0.801     0.857         0.804            0.854                    0.861
+
+(d) Start sentences the context: before + after model gets right (%), by the sections of the abstract
+original test        84.6% of the wrong objective predictions are in abstracts without an objective section
+2026 mental health   85.7% of the wrong objective predictions are in abstracts without an objective section
+2026 other areas     87.3% of the wrong objective predictions are in abstracts without an objective section
+          test set        sections  share of abstracts (%)  right (%)
+     original test only background                    37.1       79.7
+     original test  only objective                    48.4       56.0
+     original test            both                    14.3       81.4
+2026 mental health only background                    38.9       77.7
+2026 mental health  only objective                    37.0       45.5
+2026 mental health            both                    23.9       81.0
+  2026 other areas only background                    41.6       79.9
+  2026 other areas  only objective                    35.4       52.9
+  2026 other areas            both                    23.0       85.8

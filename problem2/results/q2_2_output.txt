@@ -1,0 +1,210 @@
+
+================================================================================
+1. Sentence vectors
+================================================================================
+Training vectors: (176642, 64)
+Validation vectors: (29672, 64)
+Time: 8 s
+Parameters in the sentence encoder (not trained again): 4,059,648
+
+================================================================================
+3. How many sentences before and after?
+================================================================================
+0 before, 0 after: macro F1 0.7638 (1 s)
+0 before, 1 after: macro F1 0.8113 (4 s)
+0 before, 2 after: macro F1 0.8295 (7 s)
+0 before, 3 after: macro F1 0.8349 (9 s)
+0 before, 4 after: macro F1 0.8389 (11 s)
+0 before, 5 after: macro F1 0.8392 (9 s)
+0 before, 6 after: macro F1 0.8403 (13 s)
+1 before, 0 after: macro F1 0.8074 (5 s)
+1 before, 1 after: macro F1 0.8318 (7 s)
+1 before, 2 after: macro F1 0.8384 (10 s)
+1 before, 3 after: macro F1 0.8409 (12 s)
+1 before, 4 after: macro F1 0.8420 (12 s)
+1 before, 5 after: macro F1 0.8427 (14 s)
+1 before, 6 after: macro F1 0.8438 (15 s)
+2 before, 0 after: macro F1 0.8218 (8 s)
+2 before, 1 after: macro F1 0.8381 (10 s)
+2 before, 2 after: macro F1 0.8416 (11 s)
+2 before, 3 after: macro F1 0.8435 (13 s)
+2 before, 4 after: macro F1 0.8451 (15 s)
+2 before, 5 after: macro F1 0.8450 (14 s)
+2 before, 6 after: macro F1 0.8457 (16 s)
+3 before, 0 after: macro F1 0.8306 (14 s)
+3 before, 1 after: macro F1 0.8399 (10 s)
+3 before, 2 after: macro F1 0.8436 (11 s)
+3 before, 3 after: macro F1 0.8451 (15 s)
+3 before, 4 after: macro F1 0.8462 (13 s)
+3 before, 5 after: macro F1 0.8464 (15 s)
+3 before, 6 after: macro F1 0.8467 (16 s)
+4 before, 0 after: macro F1 0.8339 (13 s)
+4 before, 1 after: macro F1 0.8431 (14 s)
+4 before, 2 after: macro F1 0.8452 (12 s)
+4 before, 3 after: macro F1 0.8462 (13 s)
+4 before, 4 after: macro F1 0.8479 (14 s)
+4 before, 5 after: macro F1 0.8471 (15 s)
+4 before, 6 after: macro F1 0.8483 (17 s)
+5 before, 0 after: macro F1 0.8341 (13 s)
+5 before, 1 after: macro F1 0.8420 (13 s)
+5 before, 2 after: macro F1 0.8456 (15 s)
+5 before, 3 after: macro F1 0.8470 (15 s)
+5 before, 4 after: macro F1 0.8478 (16 s)
+5 before, 5 after: macro F1 0.8478 (17 s)
+5 before, 6 after: macro F1 0.8484 (19 s)
+6 before, 0 after: macro F1 0.8339 (14 s)
+6 before, 1 after: macro F1 0.8428 (15 s)
+6 before, 2 after: macro F1 0.8462 (17 s)
+6 before, 3 after: macro F1 0.8474 (17 s)
+6 before, 4 after: macro F1 0.8483 (15 s)
+6 before, 5 after: macro F1 0.8486 (15 s)
+6 before, 6 after: macro F1 0.8479 (20 s)
+
+Macro F1 (rows = sentences before, columns = sentences after)
+after        0       1       2       3       4       5       6
+before                                                        
+0       0.7638  0.8113  0.8295  0.8349  0.8389  0.8392  0.8403
+1       0.8074  0.8318  0.8384  0.8409  0.8420  0.8427  0.8438
+2       0.8218  0.8381  0.8416  0.8435  0.8451  0.8450  0.8457
+3       0.8306  0.8399  0.8436  0.8451  0.8462  0.8464  0.8467
+4       0.8339  0.8431  0.8452  0.8462  0.8479  0.8471  0.8483
+5       0.8341  0.8420  0.8456  0.8470  0.8478  0.8478  0.8484
+6       0.8339  0.8428  0.8462  0.8474  0.8483  0.8486  0.8479
+[figure saved: figures/q2_2_number_of_sentences.png]
+
+Highest macro F1: 6 before and 5 after
+Used in the final models: 4 before and 4 after
+
+================================================================================
+4. The value of looking ahead
+================================================================================
+          version  before  after  mean macro F1  lowest  highest
+    no neighbours       0      0         0.7641  0.7638   0.7645
+      only before       4      0         0.8330  0.8318   0.8339
+       only after       0      4         0.8380  0.8371   0.8389
+ before and after       4      4         0.8479  0.8479   0.8480
+2 before, 2 after       2      2         0.8418  0.8416   0.8421
+[figure saved: figures/q2_2_training.png]
+
+================================================================================
+5. (a) Comparison of all models (validation data)
+================================================================================
+                         macro F1  accuracy
+position                   0.6414    0.7122
+words                      0.7754    0.8444
+combined                   0.8423    0.8964
+sentence RNN               0.7636    0.8292
+context: before            0.8339    0.8872
+context: before + after    0.8479    0.9015
+
+F1 per class
+             position  words  combined  sentence RNN  context: before  context: before + after
+background      0.442  0.641     0.749         0.644            0.736                    0.735
+objective       0.440  0.627     0.654         0.625            0.663                    0.678
+methods         0.743  0.916     0.938         0.904            0.939                    0.947
+results         0.760  0.901     0.933         0.887            0.922                    0.940
+conclusions     0.822  0.792     0.937         0.757            0.910                    0.940
+[figure saved: figures/q2_2_f1_per_class.png]
+
+Which labels are the objective and background sentences given? (%)
+
+sentence RNN
+sentence RNN  background  objective  methods  results  conclusions
+label                                                             
+background          72.8       11.1      5.7      0.9          9.5
+objective           36.0       53.2      5.9      0.8          4.1
+
+context: before
+context: before  background  objective  methods  results  conclusions
+label                                                                
+background             76.1       19.1      3.6      0.4          0.9
+objective              34.0       62.4      2.9      0.5          0.2
+
+context: before + after
+context: before + after  background  objective  methods  results  conclusions
+label                                                                        
+background                     73.7       22.5      3.2      0.2          0.2
+objective                      30.5       66.5      2.8      0.3          0.0
+
+The cost, including the sentence-level RNN that the context models build on
+                  model  parameters  training (s)
+           sentence RNN     4059973           170
+        context: before     4101253           183
+context: before + after     4138373           184
+
+================================================================================
+6. (b) Examples where the context changes the prediction
+================================================================================
+
+--- The context corrects the sentence-level RNN: 2101 sentences (7.1%) ---
+By true label: {'background': 291, 'objective': 249, 'methods': 251, 'results': 469, 'conclusions': 841}
+
+Abstract 26158926, sentence_id 7. True label: conclusions
+Sentence RNN: background | before: conclusions | before + after: conclusions
+    [5, results] The mean pH was @ @ ( range : @ to @ ) and @ @ ( range : @ to @ ) in the femtosecond laser and phacoemulsification groups , respectively ( P < @ ) .
+    [6, results] In the femtosecond laser group , no significant differences in pH were observed between the three subgroups after docking and the femtosecond laser surgical procedure : low ( @ @ -LSB- range : @ to @ -RSB- ) , medium ( @ @ -LSB- r
+ >> [7, conclusions] Cavitation bubbles derived from the photodisruption process in femtosecond laser-assisted cataract surgery lead to an acidic shift of the aqueous humor pH as a result of the transformation of carbon dioxide to carbonic acid .
+    [8, conclusions] The level of gas bubbles visible after the laser photodisruption does not seem to correlate with this pH shift .
+    [9, conclusions] Further analysis of femtosecond laser-assisted cataract surgery is necessary .
+
+Abstract 25118263, sentence_id 10. True label: conclusions
+Sentence RNN: background | before: conclusions | before + after: conclusions
+    [8, results] The CS decreased significantly at all four spatial frequencies , and stereopsis deteriorated with pinhole glasses .
+    [9, conclusions] The pinhole glasses improved visual acuity , DOF , and accommodative amplitude ; however , they resulted in decreased visual quality including general reduction of VF sensitivity , CS , and stereopsis .
+ >> [10, conclusions] Therefore , particular attention is needed when wearing pinhole glasses while driving , playing sports , or working with instruments .
+    [11, conclusions] ( ClinicalTrials.gov number , NCT@ . )
+
+Abstract 25056567, sentence_id 14. True label: conclusions
+Sentence RNN: results | before: conclusions | before + after: conclusions
+    [12, results] There were no significant differences on sleep duration or sleep schedule between the two stimulant medications .
+    [13, results] The trial is complete and closed to follow-up .
+ >> [14, conclusions] Higher stimulant doses were associated with reduced sleep duration and later sleep start times , regardless of medication class .
+
+--- Only correct when the model also looks ahead: 633 sentences (2.1%) ---
+By true label: {'background': 47, 'objective': 111, 'methods': 163, 'results': 149, 'conclusions': 163}
+
+Abstract 25018069, sentence_id 9. True label: conclusions
+Sentence RNN: results | before: results | before + after: conclusions
+    [7, results] Tumor-to-pancreas contrast for solid tumors ( n = @ ) was significantly higher with a delay of @seconds than that with @seconds ( P = @ ) .
+    [8, results] Adenocarcinoma-to-pancreas contrast during pancreatic phase was significantly higher for a @ - or @-second delay than for a @-second delay ( P = @ and @ , respectively ) for one reader .
+ >> [9, conclusions] With a flow rate of @mL/s and weight-adjusted contrast volume , an individualized scan delay of @seconds after aortic transit time revealed higher pancreatic enhancement and tumor-to-pancreas contrast than that with a delay of @se
+
+Abstract 24835303, sentence_id 9. True label: methods
+Sentence RNN: results | before: results | before + after: methods
+    [7, methods] Ropivacaine concentrations in arterial blood were measured by high-performance liquid chromatography .
+    [8, methods] Post-operative pain was assessed using two scales ( University of Melbourne pain scale and a modified composite measure pain scale ) and von Frey filaments , @hours after TLA and at @hour intervals until sensitivity was regained .
+ >> [9, methods] A score above @ % of the maximum possible score was considered a positive indicator of pain .
+    [10, results] Peak plasma concentrations of ropivacaine were measured @minutes after TLA in G@ .
+    [11, results] Low concentrations were measured in G@ for @minutes , with subsequent increase .
+
+Abstract 25186922, sentence_id 1. True label: results
+Sentence RNN: methods | before: methods | before + after: results
+    [0, background] Little is known about the differences between standard-dose statins effects on glucose level and lipids in Japanese patients with diabetes mellitus ( DM ) .
+ >> [1, results] The @,@ patients were randomly assigned to either the rosuvastatin group or atorvastatin group .
+    [2, results] There were no significant differences between the @ groups in the effect on non-high-density lipoprotein cholesterol ( non-HDL-C ) and HbA@c at @ months .
+    [3, results] However , physicians tended to switch to more intensive therapy for DM in the atorvastatin group .
+
+--- The context makes a correct prediction wrong: 590 sentences (2.0%) ---
+By true label: {'background': 311, 'objective': 46, 'methods': 157, 'results': 40, 'conclusions': 36}
+
+Abstract 25650633, sentence_id 8. True label: conclusions
+Sentence RNN: conclusions | before: conclusions | before + after: results
+    [6, results] Eleven ( @ % ) of @ patients in the supraclavicular group versus @ ( @ % ) of @ in the infraclavicular group had complete hemidiaphragmatic paralysis ( P = @ -LSB- @-tailed -RSB- ; relative risk , @ -LSB- @ % confidence interval ,
+    [7, results] Eight ( @ % ) of @ patients in the supraclavicular group versus @ ( @ % ) of @ in the infraclavicular group reported dyspnea ( P = @ ) .
+ >> [8, conclusions] Ultrasound-guided supraclavicular blockade with @ mL of @ % ropivacaine produced complete hemidiaphragmatic paralysis in approximately one-third of patients .
+    [9, conclusions] The infraclavicular approach greatly reduced this risk but did not eliminate it .
+    [10, conclusions] These data may aid in the selection of the approach to brachial plexus blockade , particularly in ambulatory patients and/or those with respiratory comorbidities .
+
+Abstract 24956453, sentence_id 1. True label: objective
+Sentence RNN: objective | before: background | before + after: background
+    [0, objective] Patients undergoing breast cancer surgery frequently experience chronic postoperative pain .
+ >> [1, objective] The primary objective of this randomized study was to determine if thoracic paravertebral block ( TPVB ) reduced the incidence of chronic pain after a modified radical mastectomy ( MRM ) when compared with general anesthesia ( GA 
+    [2, methods] One hundred eighty women undergoing MRM were randomized to @ of @ study groups : group @ : standardized GA , group @ : GA with a single-injection TPVB and placebo paravertebral infusion , and group @ : GA with a continuous TPVB .
+    [3, methods] Outcomes assessed postoperatively included acute postoperative pain and analgesic consumption and , at @ and @ months , the incidence and severity of chronic pain and physical and mental health-related quality of life ( HRQOL ) .
+
+Abstract 25624387, sentence_id 1. True label: background
+Sentence RNN: background | before: objective | before + after: objective
+    [0, background] Pediatric sleep disordered breathing is often caused by hypertrophy of the tonsils and is commonly managed by tonsillectomy .
+ >> [1, background] There is controversy regarding which postsurgical analgesic agents are safe and efficacious .
+    [2, methods] This prospective randomized clinical trial recruited children who had sleep disordered breathing who were scheduled for tonsillectomy + / - adenoid removal .
+    [3, methods] Parents were provided with a pulse oximeter to measure oxygen saturation and apnea events the night before and the night after surgery .

@@ -1,48 +1,48 @@
-""" Problem 2 Question 3.2. The Generalization Gap. """
+""" Problem 2: Question 3.2. The generalization gap. """
 
-from common import DATA, LABELS, RESULTS, SEED, heading, load_split, save_figure, start_log
-from final_tools import NAMES, build_2026, confusion_per_abstract, load_models, macro_f1_of, predict_all, random_macro_f1
-from model_tools import class_scores, overall_scores
-from rnn_tools import VOCAB_FILE
+from tools import (DATA, NAMES, RESULTS, SEED, class_scores, compare_models, draw_table, f1_from_matrix, f1_per_class, heading, load_models, load_split, matrix_per_abstract, overall_scores, predict_all, random_f1, save_figure)
+from preprocess_2026 import add_labels, keep_sections, make_sentences
 
 from collections import Counter
 
 import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
+from sklearn.metrics import f1_score
 
 BEST = "context: before + after"
-start_log("q3_2")
 
 #-------------------------------------------
 # 1. The test sets
 #-------------------------------------------
 heading("1. The test sets")
 
-test = pd.read_json(DATA / "pubmed-rct20k" / "test.jsonl", lines = True, dtype = {"abstract_id": str, "text": str, "label": str}, convert_dates = False)
-test = test.sort_values(["abstract_id", "sentence_id"], kind = "stable").reset_index(drop = True)
-mine = pd.read_csv(DATA / "pubmed_2026_test.csv", dtype = {"abstract_id": str, "text": str, "label": str}, keep_default_na = False)
+train = load_split("train")
+test = load_split("test")        # the original test set. This is the only script that uses it
+mine = pd.read_csv(DATA + "pubmed_2026_test.csv", dtype = {"abstract_id": str}, keep_default_na = False)
 
-sections = pd.read_csv(DATA / "pubmed_rct_2026_sections.csv.gz", dtype = str, keep_default_na = False)
+sections = pd.read_csv(DATA + "pubmed_rct_2026_sections.csv.gz", dtype = str, keep_default_na = False)
 sections["section_no"] = sections["section_no"].astype(int)
 sections = sections.sort_values(["pmid", "section_no"], kind = "stable")
+sections = add_labels(sections)
 
-# Check that the rules here give exactly the same sentence and labels as in question 3.1.
-again = build_2026(sections[sections["pmid"].isin(mine["abstract_id"])])
+# Check that the rules still give exactly the test set that was saved in Question 3.1
+again = make_sentences(keep_sections(sections[sections["pmid"].isin(mine["abstract_id"])]))
 same = again[["abstract_id", "label", "text"]].equals(mine[["abstract_id", "label", "text"]])
 print("The rules give the same 2026 test set as in Question 3.1:", same)
 
-# Other areas in 2026: no mental health topic at all.
+# 2026 abstracts from other medical areas: no word about mental health in the topics, keywords or title
 MENTAL = r"mental|depress|anxi|psych|schizo|bipolar|suicid|stress disorder|eating disorder|anorexia nervosa|bulimia|phobi|obsessive"
-topics = sections.drop_duplicates("pmid").set_index("pmid")
-words = (topics["mesh_all"] + "; " + topics["keywords"] + "; " + topics["title"]).str.lower()
-candidates = words.index[~words.str.contains(MENTAL)].to_series()
-other = build_2026(sections[sections["pmid"].isin(candidates.sample(min(3000, len(candidates)), random_state = SEED))])
+abstracts = sections.drop_duplicates("pmid")
+words = (abstracts["mesh_all"] + "; " + abstracts["keywords"] + "; " + abstracts["title"]).str.lower()
+candidates = abstracts.loc[~words.str.contains(MENTAL), "pmid"].sample(3000, random_state = SEED)
+other = make_sentences(keep_sections(sections[sections["pmid"].isin(candidates)]))
 chosen = other["abstract_id"].drop_duplicates().sample(2500, random_state = SEED)
 other = other[other["abstract_id"].isin(chosen)].reset_index(drop = True)
 
-# Mental health in the original test set. It has no MeSH terms, so an abstract counts as mental health if at least two of its sentences contain one of these words
-mentions = test["text"].str.lower().str.contains(r"\bdepressi|\banxiety|schizophren|bipolar disorder|psychiatr|psychotherap|mental health|posttraumatic stress|suicid")
+# Mental health in the original test set. It has no topics, so an abstract counts as mental health if at least two of its sentences contain one of these words
+MENTAL_WORDS = r"\bdepressi|\banxiety|schizophren|bipolar disorder|psychiatr|psychotherap|mental health|posttraumatic stress|suicid"
+mentions = test["text"].str.lower().str.contains(MENTAL_WORDS)
 test["mental"] = mentions.groupby(test["abstract_id"]).transform("sum") >= 2
 
 sets = {"original test": test, "2026 mental health": mine, "2026 other areas": other}
@@ -50,56 +50,60 @@ for name, df in sets.items():
     print(f"{name:20s} {df['abstract_id'].nunique():6,} abstracts {len(df):7,} sentences")
 print(f"Mental health in the original test set: {test.loc[test['mental'], 'abstract_id'].nunique()} abstracts")
 
-models = load_models()
+# Add the predictions of the six models as columns
+models = load_models(train)
 for name, df in sets.items():
-    sets[name] = pd.concat([df, predict_all(models, df)], axis = 1)
-test, mine, other = sets.values()
+    df[NAMES] = predict_all(models, df)
 
 #-------------------------------------------
-# 2. The same measures as in question 1.2. on both test sets
+# 2. The same measures as in Question 1.2 on both test sets
 #-------------------------------------------
 heading("2. All models on both test sets")
 
-val = pd.read_csv(RESULTS / "q2_2_predictions.csv")
-rows = []
+val = pd.read_csv(RESULTS + "q2_2_predictions.csv")
+scores_val = compare_models(val["label"], val[NAMES])
+scores_old = compare_models(test["label"], test[NAMES])
+scores_new = compare_models(mine["label"], mine[NAMES])
+
+scores = pd.DataFrame({
+    "validation": scores_val["macro F1"],
+    "original test": scores_old["macro F1"],
+    "2026": scores_new["macro F1"],
+    "difference": scores_new["macro F1"] - scores_old["macro F1"],
+})
+# 95% interval for the difference: draw new abstracts from both test sets 1,000 times
 for name in NAMES:
-    old, new = random_macro_f1(confusion_per_abstract(test, name), 1), random_macro_f1(confusion_per_abstract(mine, name), 2)
-    a, b = overall_scores(test["label"], test[name]), overall_scores(mine["label"], mine[name])
-    low, high = np.percentile(new - old, [2.5, 97.5])
-    rows.append({"model": name, "validation": overall_scores(val["label"], val[name])["macro F1"], "original test": a["macro F1"],
-                 "2026": b["macro F1"], "difference": b["macro F1"] - a["macro F1"], "95% low": low, "95% high": high,
-                 "accuracy, original": a["accuracy"], "accuracy, 2026": b["accuracy"]})
-scores = pd.DataFrame(rows).set_index("model")
-scores.to_csv(RESULTS / "q3_2_scores.csv")
+    old, new = matrix_per_abstract(test, name), matrix_per_abstract(mine, name)
+    random_old = random_f1(old, len(old), np.random.default_rng(1))
+    random_new = random_f1(new, len(new), np.random.default_rng(2))
+    scores.loc[name, ["95% low", "95% high"]] = np.percentile(random_new - random_old, [2.5, 97.5])
+scores["accuracy, original"] = scores_old["accuracy"]
+scores["accuracy, 2026"] = scores_new["accuracy"]
+scores = scores.rename_axis("model")
+scores.to_csv(RESULTS + "q3_2_scores.csv")
 print("Macro F1 and accuracy. The 95% interval is for the difference in macro F1")
 print(scores.round(3).to_string())
 
-f1_old = pd.DataFrame({name: class_scores(test["label"], test[name])["F1"] for name in NAMES})
-f1_new = pd.DataFrame({name: class_scores(mine["label"], mine[name])["F1"] for name in NAMES})
+f1_old = f1_per_class(test["label"], test[NAMES])
+f1_new = f1_per_class(mine["label"], mine[NAMES])
+f1_difference = f1_new - f1_old
 print("\nF1 per class, original test set\n" + f1_old.round(3).to_string())
 print("\nF1 per class, 2026\n" + f1_new.round(3).to_string())
-print("\nDifference in F1 per class\n" + (f1_new - f1_old).round(3).to_string())
-(f1_new - f1_old).to_csv(RESULTS / "q3_2_difference_per_class.csv")
+print("\nDifference in F1 per class\n" + f1_difference.round(3).to_string())
+f1_difference.to_csv(RESULTS + "q3_2_difference_per_class.csv")
 
 for name, df in [("original test", test), ("2026", mine)]:
-    precision_recall = class_scores(df["label"], df[BEST])
-    print(f"\nPrecision, recall and F1 of the context model, {name}\n" + precision_recall.round(3).to_string())
+    print(f"\nPrecision, recall and F1 of the context model, {name}")
+    print(class_scores(df["label"], df[BEST]).round(3).to_string())
 
 fig, axes = plt.subplots(1, 2, figsize = (13, 4.3))
-x = np.arange(len(NAMES))
-axes[0].bar(x - 0.2, scores["original test"], 0.4, color = "tab:gray", label = "original test")
-axes[0].bar(x + 0.2, scores["2026"], 0.4, color = "tab:red", label = "2026")
-axes[0].set_xticks(x, NAMES, rotation = 25, ha = "right")
+scores[["original test", "2026"]].plot.bar(ax = axes[0], width = 0.8, color = ["tab:gray", "tab:red"])
+axes[0].tick_params(axis = "x", rotation = 25)
+axes[0].set_xlabel("")
 axes[0].set_ylabel("Macro F1")
 axes[0].set_ylim(0, 1)
 axes[0].legend(loc = "upper left")
-table = (f1_new - f1_old).T
-axes[1].imshow(table, cmap = "RdBu", vmin = -0.15, vmax = 0.15, aspect = "auto")
-for i in range(len(NAMES)):
-    for j in range(len(LABELS)):
-        axes[1].text(j, i, f"{table.iloc[i, j]:+.3f}", ha = "center", va = "center", color = "white" if abs(table.iloc[i, j]) > 0.09 else "black")
-axes[1].set_xticks(range(len(LABELS)), LABELS)
-axes[1].set_yticks(range(len(NAMES)), NAMES)
+draw_table(axes[1], f1_difference.T, "RdBu", low = -0.15, high = 0.15, decimals = 3, white_above = 0.09)
 axes[1].set_title("Difference in F1 per class (2026 - original test)")
 save_figure("q3_2_gap")
 
@@ -108,33 +112,44 @@ save_figure("q3_2_gap")
 #-------------------------------------------
 heading("3. Vocabulary drift")
 
-train = load_split("train")
-vocabulary = set(VOCAB_FILE.read_text(encoding = "utf-8").split("\n"))
-train_words = Counter(word for text in train["text"].str.lower() for word in text.split())
+vocabulary = set(models["encoder"].get_vocabulary())     # the 20,000 words that the RNN knows
+train_words = set()                                      # all words in the training data
+for text in train["text"]:
+    train_words.update(text.lower().split())
+
+def new_word_share(text, known):
+    """ The share of the words in a text that are not in the set known. """
+    words = text.lower().split()
+    return np.mean([word not in known for word in words])
+
 rows = []
 for name, df in sets.items():
-    tokens = df["text"].str.lower().str.split()
-    df["unknown"] = tokens.map(lambda words: np.mean([word not in vocabulary for word in words]))
-    everything = [word for words in tokens for word in words]
-    rows.append({"test set": name, "unknown to the RNN (%)": np.mean([word not in vocabulary for word in everything]) * 100,
-                 "never in the training data (%)": np.mean([word not in train_words for word in everything]) * 100})
+    df["unknown"] = [new_word_share(text, vocabulary) for text in df["text"]]
+    all_text = " ".join(df["text"])
+    rows.append({
+        "test set": name,
+        "unknown to the RNN (%)": new_word_share(all_text, vocabulary) * 100,
+        "never in the training data (%)": new_word_share(all_text, train_words) * 100,
+    })
 print(pd.DataFrame(rows).round(2).to_string(index = False))
 
 print("\nThe most frequent words in 2026 that never occur in the training data (number of abstracts)")
 for name, df in [("mental health", mine), ("other areas", other)]:
-    per_abstract = df["text"].str.lower().str.split().groupby(df["abstract_id"]).agg(lambda texts: {word for words in texts for word in words})
-    new_words = Counter(word for words in per_abstract for word in words if word not in train_words)
-    print(f"{name:14s}", ", ".join(f"{word} ({n})" for word, n in new_words.most_common(25)))
+    counts = Counter()
+    for abstract_id, text in df.groupby("abstract_id")["text"]:
+        words = set(" ".join(text).lower().split())      # a set, so each word counts once per abstract
+        counts.update(sorted(words - train_words))
+    print(f"{name:14s}", ", ".join(f"{word} ({n})" for word, n in counts.most_common(25)))
 
 # If unknown words cause the gap, sentences WITHOUT unknown words should have no gap
 print(f"\nAccuracy of the {BEST} model, by the share of unknown words in the sentence")
-groups = [("none", -1, 0), ("0-5%", 0, 0.05), ("5-10%", 0.05, 0.10), ("over 10%", 0.10, 1)]
 rows = []
-for label, low, high in groups:
-    row = {"unknown words": label}
+for group, low, high in [("none", -1, 0), ("0-5%", 0, 0.05), ("5-10%", 0.05, 0.10), ("over 10%", 0.10, 1)]:
+    row = {"unknown words": group}
     for name, df in [("original test", test), ("2026", mine)]:
         part = df[(df["unknown"] > low) & (df["unknown"] <= high)]
-        row[f"share, {name} (%)"], row[f"accuracy, {name} (%)"] = len(part) / len(df) * 100, (part["label"] == part[BEST]).mean() * 100
+        row[f"share, {name} (%)"] = len(part) / len(df) * 100
+        row[f"accuracy, {name} (%)"] = (part["label"] == part[BEST]).mean() * 100
     rows.append(row)
 print(pd.DataFrame(rows).round(1).to_string(index = False))
 
@@ -143,14 +158,21 @@ print(pd.DataFrame(rows).round(1).to_string(index = False))
 #-------------------------------------------
 heading("4. Structure and length")
 
-rows = {}
+def sections_in(df):
+    """ The set of labels that each abstract contains. """
+    return df.groupby("abstract_id")["label"].agg(set)
+
+columns = {}
 for name, df in sets.items():
-    sizes, groups_ = df.groupby("abstract_id").size(), df.groupby("abstract_id")["label"]
-    rows[name] = {"sentences per abstract, mean": sizes.mean(), "tokens per sentence, mean": df["text"].str.split().str.len().mean(),
-                  "has a background section (%)": groups_.agg(lambda labels: "background" in set(labels)).mean() * 100,
-                  "has an objective section (%)": groups_.agg(lambda labels: "objective" in set(labels)).mean() * 100,
-                  "macro F1, position only": overall_scores(df["label"], df["position"])["macro F1"]}
-print(pd.DataFrame(rows).round(3).to_string())
+    found = sections_in(df)
+    columns[name] = {
+        "sentences per abstract, mean": df.groupby("abstract_id").size().mean(),
+        "tokens per sentence, mean": df["text"].str.split().str.len().mean(),
+        "has a background section (%)": found.map(lambda labels: "background" in labels).mean() * 100,
+        "has an objective section (%)": found.map(lambda labels: "objective" in labels).mean() * 100,
+        "macro F1, position only": overall_scores(df["label"], df["position"])["macro F1"],
+    }
+print(pd.DataFrame(columns).round(3).to_string())
 print("The position model only sees the structure, so its score shows how much the structure has changed.")
 
 print(f"\nMacro F1 of the {BEST} model, by the length of the abstract (sentences)")
@@ -158,9 +180,10 @@ rows = []
 for low, high in [(1, 9), (10, 12), (13, 15), (16, 100)]:
     row = {"sentences": f"{low}-{high}"}
     for name, df in [("original test", test), ("2026", mine)]:
-        size = df.groupby("abstract_id")["label"].transform("size")
-        part = df[size.between(low, high)]
-        row[f"abstracts, {name}"], row[f"macro F1, {name}"] = part["abstract_id"].nunique(), overall_scores(part["label"], part[BEST])["macro F1"]
+        length = df.groupby("abstract_id")["label"].transform("size")
+        part = df[(length >= low) & (length <= high)]
+        row[f"abstracts, {name}"] = part["abstract_id"].nunique()
+        row[f"macro F1, {name}"] = overall_scores(part["label"], part[BEST])["macro F1"]
     rows.append(row)
 print(pd.DataFrame(rows).round(3).to_string(index = False))
 
@@ -169,29 +192,39 @@ print(pd.DataFrame(rows).round(3).to_string(index = False))
 #-------------------------------------------
 heading("5. Time or medical area?")
 
-groups = {("before 2017", "other areas"): test[~test["mental"]], ("before 2017", "mental health"): test[test["mental"]],
-          ("2026", "other areas"): other, ("2026", "mental health"): mine}
-rows = []
-for (time, area), df in groups.items():
+groups = [
+    ("before 2017", "other areas", test[~test["mental"]]),
+    ("before 2017", "mental health", test[test["mental"]]),
+    ("2026", "other areas", other),
+    ("2026", "mental health", mine),
+]
+
+rows, classes = [], {}
+for time, area, df in groups:
     row = {"time": time, "area": area, "abstracts": df["abstract_id"].nunique()}
     for name in ["words", "combined", "sentence RNN", BEST]:
-        matrices = confusion_per_abstract(df, name)
-        draws = random_macro_f1(matrices, SEED)
-        row[name], row[f"+/- {name}"] = macro_f1_of(matrices.sum(axis = 0)), (np.percentile(draws, 97.5) - np.percentile(draws, 2.5)) / 2
+        matrices = matrix_per_abstract(df, name)
+        low, high = np.percentile(random_f1(matrices, len(matrices), np.random.default_rng(SEED)), [2.5, 97.5])
+        row[name] = f1_from_matrix(matrices.sum(axis = 0))
+        row["+/- " + name] = (high - low) / 2
     rows.append(row)
+    classes[f"{area}, {time}"] = class_scores(df["label"], df[BEST])["F1"]
+
 areas = pd.DataFrame(rows)
-areas.to_csv(RESULTS / "q3_2_time_and_area.csv", index = False)
+areas.to_csv(RESULTS + "q3_2_time_and_area.csv", index = False)
 print("Macro F1 with the 95% uncertainty")
 print(areas.round(3).to_string(index = False))
 print(f"\nF1 per class of the {BEST} model")
-print(pd.DataFrame({f"{area}, {time}": class_scores(df["label"], df[BEST])["F1"] for (time, area), df in groups.items()}).round(3).to_string())
+print(pd.DataFrame(classes).round(3).to_string())
 
+# One line for each area and model. The points are moved a little to the side, so they do not cover each other
 fig, ax = plt.subplots(figsize = (8, 4))
-for i, (area, color) in enumerate([("other areas", "tab:gray"), ("mental health", "tab:red")]):
+lines = [("other areas", BEST, "tab:gray", "-o", -0.02), ("other areas", "words", "tab:gray", "--s", 0.0),
+         ("mental health", BEST, "tab:red", "-o", 0.02), ("mental health", "words", "tab:red", "--s", 0.04)]
+for area, name, color, style, move in lines:
     part = areas[areas["area"] == area]
-    for j, (name, marker) in enumerate([(BEST, "o"), ("words", "s")]):
-        ax.errorbar(np.arange(2) + 0.04 * (i - 0.5) + 0.02 * j, part[name], yerr = part[f"+/- {name}"], marker = marker, color = color,
-                    linestyle = "-" if j == 0 else "--", capsize = 3, label = f"{area}, {name}")
+    ax.errorbar([0 + move, 1 + move], part[name], yerr = part["+/- " + name], fmt = style, color = color, capsize = 3,
+                label = f"{area}, {name}")
 ax.set_xticks([0, 1], ["before 2017", "2026"])
 ax.set_xlim(-0.3, 1.3)
 ax.set_ylabel("Macro F1")
@@ -203,66 +236,80 @@ save_figure("q3_2_time_and_area")
 #-------------------------------------------
 heading("6. Noise from the label mapping")
 
-# (a) The border between background and objective. If the gap disappears when the two are one class, this border is the cause
-def merge(labels):
-    return labels.replace({"background": "start", "objective": "start"})
+START = ["background", "objective"]
 
-FOUR = ["start", "methods", "results", "conclusions"]
+# (a) If the gap disappears when background and objective are one class, the border between them is the cause
+def merged_f1(df, name):
+    """ Macro F1 with four classes: background and objective are both called "start". """
+    y = df["label"].replace(START, "start")
+    y_hat = df[name].replace(START, "start")
+    return f1_score(y, y_hat, average = "macro")
+
 rows = []
 for name in NAMES:
-    row = {"model": name}
-    for set_name, df in [("original test", test), ("2026", mine)]:
-        merged = pd.DataFrame({"abstract_id": df["abstract_id"], "label": merge(df["label"]), name: merge(df[name])})
-        row[set_name] = macro_f1_of(confusion_per_abstract(merged, name, FOUR).sum(axis = 0))
-    rows.append({**row, "difference": row["2026"] - row["original test"], "difference with five labels": scores.loc[name, "difference"]})
+    old, new = merged_f1(test, name), merged_f1(mine, name)
+    rows.append({"model": name, "original test": old, "2026": new, "difference": new - old,
+                 "difference with five labels": scores.loc[name, "difference"]})
 print("(a) Macro F1 when background and objective are one class")
 print(pd.DataFrame(rows).round(3).to_string(index = False))
 
-# (b) Aims that are written under a background heading
+# (b) Aims that are written under a background heading, for example "we aimed to compare ..."
 AIM = r"\b(?:we|this (?:study|trial|paper|work)|the (?:present|current) (?:study|trial))\b.*\b(?:aim|sought|investigat|evaluat|examin|assess|compar|test|explor|determin)|\b(?:aim|objective|purpose) of (?:this|the|our)"
 print("\n(b) Background sentences that read like an aim")
 for name, df in sets.items():
-    part = df[df["label"] == "background"]
-    aims = part["text"].str.lower().str.contains(AIM)
-    as_objective = (part.loc[aims, BEST] == "objective").mean()
+    background = df[df["label"] == "background"]
+    aims = background["text"].str.lower().str.contains(AIM)
+    as_objective = (background.loc[aims, BEST] == "objective").mean()
     print(f"{name:20s} {aims.mean():.1%} of the background sentences. The context model calls {as_objective:.1%} of these objective")
 
 # (c) Abstracts with only standard headings, where my mapping needs no judgement
-standard = {"BACKGROUND", "OBJECTIVE", "OBJECTIVES", "METHOD", "METHODS", "RESULT", "RESULTS", "CONCLUSION", "CONCLUSIONS"}
-names_ = sections["label_raw"].str.upper().str.strip(" :.")
-used = names_[names_.map(lambda name: name not in standard and not any(word in name for word in ["REGIST", "FUNDING"]))]
-special = set(sections.loc[used.index, "pmid"])
-print("\n(c) Macro F1 in 2026 for abstracts with only standard headings, and for the others")
+STANDARD = ["BACKGROUND", "OBJECTIVE", "OBJECTIVES", "METHOD", "METHODS", "RESULT", "RESULTS", "CONCLUSION", "CONCLUSIONS"]
+names = sections["label_raw"].str.upper().str.strip(" :.")
+special = sections[~names.isin(STANDARD) & ~names.str.contains("REGIST|FUNDING")]
+has_special = mine["abstract_id"].isin(special["pmid"])
+
 rows = []
-for label, part in [("only standard headings", mine[~mine["abstract_id"].isin(special)]), ("other headings", mine[mine["abstract_id"].isin(special)])]:
-    rows.append({"headings": label, "abstracts": part["abstract_id"].nunique(), **{name: overall_scores(part["label"], part[name])["macro F1"] for name in NAMES}})
+for name, part in [("only standard headings", mine[~has_special]), ("other headings", mine[has_special])]:
+    macro_f1 = compare_models(part["label"], part[NAMES])["macro F1"]
+    rows.append({"headings": name, "abstracts": part["abstract_id"].nunique(), **macro_f1})
+print("\n(c) Macro F1 in 2026 for abstracts with only standard headings, and for the others")
 print(pd.DataFrame(rows).round(3).to_string(index = False))
 
 # (d) Which abstracts have the errors? "Start" sentences are the background and objective sentences
+def kind_of_abstract(labels):
+    """ Which of the two start sections the abstract has. """
+    if "background" in labels and "objective" in labels:
+        return "both"
+    if "background" in labels:
+        return "only background"
+    if "objective" in labels:
+        return "only objective"
+    return "none"
+
 print(f"\n(d) Start sentences the {BEST} model gets right (%), by the sections of the abstract")
 rows = []
 for name, df in sets.items():
-    labels = df.groupby("abstract_id")["label"].agg(set)
-    kind = labels.map(lambda found: "both" if {"background", "objective"} <= found else "only background" if "background" in found else
-                      "only objective" if "objective" in found else "none")
-    where = df["abstract_id"].map(kind)
-    for section in ["only background", "only objective", "both"]:
-        part = df[(where == section) & df["label"].isin(["background", "objective"])]
-        rows.append({"test set": name, "sections": section, "share of abstracts (%)": (kind == section).mean() * 100,
+    kinds = sections_in(df).map(kind_of_abstract)        # one for each abstract
+    kind = df["abstract_id"].map(kinds)                  # one for each sentence
+    for group in ["only background", "only objective", "both"]:
+        part = df[(kind == group) & df["label"].isin(START)]
+        rows.append({"test set": name, "sections": group, "share of abstracts (%)": (kinds == group).mean() * 100,
                      "right (%)": (part["label"] == part[BEST]).mean() * 100})
-    wrong = df[(df[BEST] == "objective") & (df["label"] != "objective")]
-    print(f"{name:20s} {(where[wrong.index] == 'only background').mean():.1%} of the wrong objective predictions are in abstracts without an objective section")
+    wrong = (df[BEST] == "objective") & (df["label"] != "objective")
+    share = (kind[wrong] == "only background").mean()
+    print(f"{name:20s} {share:.1%} of the wrong objective predictions are in abstracts without an objective section")
 print(pd.DataFrame(rows).round(1).to_string(index = False))
 
 # (e) Confusions between background and objective
-start = ["background", "objective"]
 print("\n(e) Confusions between background and objective, context model")
 for name, df in [("original test", test), ("2026", mine)]:
     errors = df[df[BEST] != df["label"]]
-    between = (errors["label"].isin(start) & errors[BEST].isin(start)).mean()
-    as_background = (df.loc[df["label"] == "objective", BEST] == "background").mean()
+    between = (errors["label"].isin(START) & errors[BEST].isin(START)).mean()
+    objective = df[df["label"] == "objective"]
+    as_background = (objective[BEST] == "background").mean()
     print(f"{name}: {between:.1%} of all errors, and {as_background:.1%} of the objective sentences are called background")
 
-columns = ["abstract_id", "sentence_id", "label", *NAMES]
-test[columns].to_csv(RESULTS / "q3_2_predictions_test.csv", index = False)
-mine[columns].to_csv(RESULTS / "q3_2_predictions_2026.csv", index = False)
+# Save the predictions, so every number can be checked later
+columns = ["abstract_id", "sentence_id", "label"] + NAMES
+test[columns].to_csv(RESULTS + "q3_2_predictions_test.csv", index = False)
+mine[columns].to_csv(RESULTS + "q3_2_predictions_2026.csv", index = False)

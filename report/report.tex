@@ -86,65 +86,11 @@
 \subsection{Question 1: Data Exploration and Baselines}
 \subsubsection{1.1 Data Exploration}
 
-% ----- Example of a figure: remove the % signs and put the file in figures/ -----
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=0.8\textwidth]{q1_1_label_distribution.png}
-%     \caption{Share of sentences with each label. Script: \file{q1_1_exploration.py}.}
-%     \label{fig:p2_label_distribution}
-% \end{figure}
-% In the text: Figure~\ref{fig:p2_label_distribution} shows ...
-
 \subsubsection{1.2 What vs.\ Where}
-
-Macro F1 is the main measure for choosing models, with accuracy reported alongside it. For label $k$, $F1_k = 2P_kR_k/(P_k+R_k)$, and the macro F1 is
-\[
-  F1_{\text{macro}} = \frac{1}{K}\sum_{k=1}^{K}F1_k,
-\]
-where $K=5$ labels. Accuracy alone can hide that the less frequent labels are missed, while macro F1 gives every label equal weight. Macro precision and macro recall are computed by averaging each measure over the same five labels.
-
-\begin{table}[htbp]
-    \centering
-    \small
-    \caption{Baseline scores on the validation data, calculated by \file{q1_2_baselines.py} using \file{overall_scores} in \file{tools.py}. Macro P and R are macro precision and macro recall.}
-    \label{tab:p2_baselines}
-    \begin{tabular}{lrrrr}
-        \toprule
-        Baseline & Macro F1 & Accuracy & Macro P & Macro R \\
-        \midrule
-        Position only & 0.6414 & 0.7122 & 0.6616 & 0.6302 \\
-        Words only    & 0.7754 & 0.8444 & 0.7904 & 0.7657 \\
-        Combined      & 0.8423 & 0.8964 & 0.8523 & 0.8368 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-The combined baseline ranks first on all four measures, followed by the words-only and position-only baselines.
 
 \subsection{Question 2: RNN Models -- A Sentence Alone vs.\ a Sentence in Context}
 \subsubsection{2.1 Sentence-Level RNN}
 \subsubsection{2.2 Context Matters}
-\begin{table}[htbp]
-    \centering
-    \small
-    \caption{Validation scores for all six models, calculated by \file{q2_2_context_rnn.py} using \file{overall_scores} in \file{tools.py}. Macro P and R are macro precision and macro recall.}
-    \label{tab:p2_all_models}
-    \begin{tabular}{lrrrr}
-        \toprule
-        Model & Macro F1 & Accuracy & Macro P & Macro R \\
-        \midrule
-        Context: before + after & 0.8479 & 0.9015 & 0.8520 & 0.8442 \\
-        Combined baseline      & 0.8423 & 0.8964 & 0.8523 & 0.8368 \\
-        Context: before         & 0.8339 & 0.8872 & 0.8399 & 0.8295 \\
-        Words baseline          & 0.7754 & 0.8444 & 0.7904 & 0.7657 \\
-        Sentence RNN            & 0.7636 & 0.8292 & 0.7834 & 0.7568 \\
-        Position baseline       & 0.6414 & 0.7122 & 0.6616 & 0.6302 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-The macro F1 and accuracy rankings agree. The context model using both preceding and following sentences ranks first on macro F1, accuracy, and macro recall; the combined baseline has slightly higher macro precision (0.8523 versus 0.8520).
-
 \subsubsection{2.3 Is the Model Reading or Counting?}
 
 \subsection{Question 3: Ten Years Later -- Does It Still Work?}
@@ -153,7 +99,6 @@ The macro F1 and accuracy rankings agree. The context model using both preceding
 
 % ==================== References (do not count) ====================
 \clearpage
-\nocite{*}   % TODO: delete this line when you use \cite{...} in the text
 \bibliographystyle{plainnat}
 \bibliography{refs}
 

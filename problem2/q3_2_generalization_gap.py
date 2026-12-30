@@ -79,9 +79,12 @@ for name in NAMES:
     scores.loc[name, ["95% low", "95% high"]] = np.percentile(random_new - random_old, [2.5, 97.5])
 scores["accuracy, original"] = scores_old["accuracy"]
 scores["accuracy, 2026"] = scores_new["accuracy"]
+for measure in ["macro precision", "macro recall"]:
+    scores[measure + ", original"] = scores_old[measure]
+    scores[measure + ", 2026"] = scores_new[measure]
 scores = scores.rename_axis("model")
 scores.to_csv(RESULTS + "q3_2_scores.csv")
-print("Macro F1 and accuracy. The 95% interval is for the difference in macro F1")
+print("Macro F1, accuracy, macro precision and macro recall. The 95% interval is for the difference in macro F1")
 print(scores.round(3).to_string())
 
 f1_old = f1_per_class(test["label"], test[NAMES])

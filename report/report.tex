@@ -86,7 +86,7 @@
 \section{Problem 2: Skimming the Medical Evidence -- Sequential Sentence Classification}
 \subsection{Question 1: Data Exploration and Baselines}
 \subsubsection{1.1 Data Exploration}
-
+The training data consists of 176,642 sentences from 15,000 abstracts and the validation data consists of 29,672 sentences from 2,500 abstracts. There are no missing values, no abstract is in both sets, and the sentence numbers have no gaps. Therefore the sentence number can be used as the position indicator. 
 
 \subsubsection{1.2 What vs.\ Where}
 
@@ -101,19 +101,21 @@
 
 % ==================== References (do not count) ====================
 \clearpage
+% Cite keys from refs.bib with \citep{key} or \citet{key}.
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
 % ==================== Appendix (does not count) ====================
 \clearpage
 \appendix
+\setcounter{secnumdepth}{1}
 
-\section{Appendix A: Use of Generative AI}
+\section{Use of Generative AI}\label{app:generative-ai}
 % TODO: which tool, for what, where in the report and code, how and why.
 
-\section{Appendix B: Which Script Produces Each Result}
+\section{Which Script Produces Each Result}\label{app:scripts}
 % TODO: one row per script, for both problems.
 
-\section{Appendix C: Additional Figures and Tables}
+\section{Additional Figures and Tables}\label{app:additional-figures}
 
 \end{document}

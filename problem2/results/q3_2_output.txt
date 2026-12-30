@@ -11,15 +11,15 @@ Mental health in the original test set: 153 abstracts
 ================================================================================
 2. All models on both test sets
 ================================================================================
-Macro F1 and accuracy. The 95% interval is for the difference in macro F1
-                         validation  original test   2026  difference  95% low  95% high  accuracy, original  accuracy, 2026
-model                                                                                                                       
-position                      0.641          0.643  0.669       0.027    0.016     0.037               0.710           0.747
-words                         0.775          0.766  0.781       0.015    0.004     0.028               0.834           0.855
-combined                      0.842          0.840  0.840       0.001   -0.010     0.011               0.892           0.905
-sentence RNN                  0.764          0.761  0.783       0.022    0.011     0.033               0.825           0.852
-context: before               0.834          0.829  0.830       0.001   -0.010     0.011               0.881           0.896
-context: before + after       0.848          0.844  0.832      -0.012   -0.023    -0.001               0.897           0.901
+Macro F1, accuracy, macro precision and macro recall. The 95% interval is for the difference in macro F1
+                         validation  original test   2026  difference  95% low  95% high  accuracy, original  accuracy, 2026  macro precision, original  macro precision, 2026  macro recall, original  macro recall, 2026
+model                                                                                                                                                                                                                     
+position                      0.641          0.643  0.669       0.027    0.016     0.037               0.710           0.747                      0.663                  0.700                   0.631               0.653
+words                         0.775          0.766  0.781       0.015    0.004     0.028               0.834           0.855                      0.781                  0.792                   0.756               0.774
+combined                      0.842          0.840  0.840       0.001   -0.010     0.011               0.892           0.905                      0.851                  0.850                   0.833               0.834
+sentence RNN                  0.764          0.761  0.783       0.022    0.011     0.033               0.825           0.852                      0.780                  0.793                   0.754               0.776
+context: before               0.834          0.829  0.830       0.001   -0.010     0.011               0.881           0.896                      0.835                  0.832                   0.824               0.827
+context: before + after       0.848          0.844  0.832      -0.012   -0.023    -0.001               0.897           0.901                      0.848                  0.835                   0.840               0.831
 
 F1 per class, original test set
              position  words  combined  sentence RNN  context: before  context: before + after

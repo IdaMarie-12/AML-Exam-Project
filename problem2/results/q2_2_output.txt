@@ -89,13 +89,13 @@ Used in the final models: 4 before and 4 after
 ================================================================================
 5. (a) Comparison of all models (validation data)
 ================================================================================
-                         macro F1  accuracy
-position                   0.6414    0.7122
-words                      0.7754    0.8444
-combined                   0.8423    0.8964
-sentence RNN               0.7636    0.8292
-context: before            0.8339    0.8872
-context: before + after    0.8479    0.9015
+                         macro F1  accuracy  macro precision  macro recall
+position                   0.6414    0.7122           0.6616        0.6302
+words                      0.7754    0.8444           0.7904        0.7657
+combined                   0.8423    0.8964           0.8523        0.8368
+sentence RNN               0.7636    0.8292           0.7834        0.7568
+context: before            0.8339    0.8872           0.8399        0.8295
+context: before + after    0.8479    0.9015           0.8520        0.8442
 
 F1 per class
              position  words  combined  sentence RNN  context: before  context: before + after

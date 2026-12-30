@@ -74,10 +74,12 @@ def add_position(df):
 # 3. Performance measures
 #-------------------------------------------
 def overall_scores(y, y_hat):
-    """ Macro F1 (used to choose the models) and accuracy. """
+    """ Macro F1 (used to choose the models), accuracy, macro precision and macro recall. """
     return {
         "macro F1": f1_score(y, y_hat, labels = LABELS, average = "macro"),
         "accuracy": accuracy_score(y, y_hat),
+        "macro precision": precision_score(y, y_hat, labels = LABELS, average = "macro", zero_division = 0),
+        "macro recall": recall_score(y, y_hat, labels = LABELS, average = "macro", zero_division = 0),
     }
 
 def class_scores(y, y_hat):
@@ -90,7 +92,7 @@ def class_scores(y, y_hat):
     }, index = LABELS)
 
 def compare_models(y, predictions):
-    """ Macro F1 and accuracy, one row for each model in the table predictions. """
+    """ Overall scores, one row for each model in the table predictions. """
     return pd.DataFrame({name: overall_scores(y, predictions[name]) for name in predictions}).T
 
 def f1_per_class(y, predictions):

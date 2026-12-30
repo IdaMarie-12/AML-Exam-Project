@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import tensorflow as tf
 from matplotlib import pyplot as plt
+from matplotlib.patches import Rectangle
 
 MAX_BEFORE = 6
 MAX_AFTER = 6
@@ -93,8 +94,9 @@ print("\nMacro F1 (rows = sentences before, columns = sentences after)")
 print(grid.round(4))
 
 fig, ax = plt.subplots(figsize = (6.5, 5))
-low, high = results["macro F1"].min(), results["macro F1"].max()
-image = draw_table(ax, grid, "Blues", low, high, decimals = 3, white_above = (low + high) / 2)
+high = results["macro F1"].max()
+image = draw_table(ax, grid, "Blues", 0.80, high, decimals = 3, white_above = (0.80 + high) / 2)
+ax.add_patch(Rectangle((AFTER - 0.5, BEFORE - 0.5), 1, 1, fill = False, edgecolor = "black", linewidth = 2))
 ax.set_xlabel("Sentences after")
 ax.set_ylabel("Sentences before")
 fig.colorbar(image, label = "Macro F1 (validation)")

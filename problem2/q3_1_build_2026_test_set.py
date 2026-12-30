@@ -175,7 +175,7 @@ short = test_2026[test_2026["text"].str.split().str.len() < 3]
 print(short["text"].value_counts().head(8).to_string())
 
 fig, axes = plt.subplots(1, 2, figsize = (12, 3.8))
-colors = ["tab:gray", "tab:red"]
+colors = ["#858585", "#D94F52"]
 shares.plot.bar(ax = axes[0], rot = 0, color = colors)
 axes[0].set_xlabel("")
 axes[0].set_ylabel("Share of sentences (%)")

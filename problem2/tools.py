@@ -30,13 +30,14 @@ for folder in [FIGURES, RESULTS, MODELS]:
 
 # The six models of problem 2, and their colours in the figures
 COLORS = {
-    "position": "tab:orange",
-    "words": "tab:blue",
-    "combined": "tab:green",
-    "sentence RNN": "tab:red",
-    "context: before": "tab:purple",
-    "context: before + after": "tab:brown",
+    "position": "#3674C5",
+    "words": "#E58A2B",
+    "combined": "#D94F52",
+    "sentence RNN": "#D6B32D",
+    "context: before": "#25A5A5",
+    "context: before + after": "#9460C8",
 }
+STEP4_HIGHLIGHT_COLOR = "#369653"
 NAMES = list(COLORS)
 
 # Make room for wide tables in the terminal 
@@ -339,15 +340,16 @@ def save_figure(name):
     plt.close()
     print(f"[figure saved: figures/{name}.png]")
 
-def plot_histories(histories, name):
+def plot_histories(histories, name, color_overrides = None):
     """ Loss and accuracy per epoch: training dashed, validation solid. """
     fig, axes = plt.subplots(1, 2, figsize = (12, 4))
     longest = max(len(h["loss"]) for h in histories.values())
     for i, (label, h) in enumerate(histories.items()):
+        color = color_overrides.get(i, f"C{i}") if color_overrides else f"C{i}"
         epochs = range(1, len(h["loss"]) + 1)
         for ax, metric in zip(axes, ["loss", "accuracy"]):
-            ax.plot(epochs, h[metric], "--", color = f"C{i}", alpha = 0.6)
-            ax.plot(epochs, h["val_" + metric], "-o", markersize = 3, color = f"C{i}", label = label)
+            ax.plot(epochs, h[metric], "--", color = color, alpha = 0.6)
+            ax.plot(epochs, h["val_" + metric], "-o", markersize = 3, color = color, label = label)
             ax.set_xlabel("Epoch")
             ax.set_ylabel(metric.capitalize())
             ax.set_xticks(range(1, longest + 1))

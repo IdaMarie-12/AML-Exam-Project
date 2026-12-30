@@ -110,7 +110,7 @@ Sequence length  80: 99.0% of the training sentences are not cut.
 Sequence length 100: 99.7% of the training sentences are not cut.
 
 ================================================================================
-4. how does the label depend on the position?
+4. How does the label depend on the position?
 ================================================================================
 [figure saved: figures/q1_1_label_by_position.png]
 Label shares by relative position (%)

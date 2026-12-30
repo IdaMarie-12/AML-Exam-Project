@@ -1,6 +1,6 @@
 """ Problem 2: Question 3.2. The generalization gap. """
 
-from tools import (DATA, NAMES, RESULTS, SEED, class_scores, compare_models, draw_table, f1_from_matrix, f1_per_class, heading, load_models, load_split, matrix_per_abstract, overall_scores, predict_all, random_f1, save_figure)
+from tools import (COLORS, DATA, NAMES, RESULTS, SEED, class_scores, compare_models, draw_table, f1_from_matrix, f1_per_class, heading, load_models, load_split, matrix_per_abstract, overall_scores, predict_all, random_f1, save_figure)
 from preprocess_2026 import add_labels, keep_sections, make_sentences
 
 from collections import Counter
@@ -100,12 +100,18 @@ for name, df in [("original test", test), ("2026", mine)]:
     print(class_scores(df["label"], df[BEST]).round(3).to_string())
 
 fig, axes = plt.subplots(1, 2, figsize = (13, 4.3))
-scores[["original test", "2026"]].plot.bar(ax = axes[0], width = 0.8, color = ["tab:gray", "tab:red"])
+axes[0].axhline(0, color = "#858585", linewidth = 1)
+for position, name in enumerate(scores.index):
+    low, high = scores.loc[name, ["95% low", "95% high"]]
+    difference = scores.loc[name, "difference"]
+    color = COLORS[name]
+    axes[0].vlines(position, low, high, color = color)
+    axes[0].hlines([low, high], position - 0.06, position + 0.06, color = color)
+    axes[0].plot(position, difference, "o", color = color)
+axes[0].set_xticks(range(len(scores)), scores.index)
 axes[0].tick_params(axis = "x", rotation = 25)
 axes[0].set_xlabel("")
-axes[0].set_ylabel("Macro F1")
-axes[0].set_ylim(0, 1)
-axes[0].legend(loc = "upper left")
+axes[0].set_ylabel("Macro F1 difference (2026 - original test)")
 draw_table(axes[1], f1_difference.T, "RdBu", low = -0.15, high = 0.15, decimals = 3, white_above = 0.09)
 axes[1].set_title("Difference in F1 per class (2026 - original test)")
 save_figure("q3_2_gap")
@@ -222,8 +228,8 @@ print(pd.DataFrame(classes).round(3).to_string())
 
 # One line for each area and model. The points are moved a little to the side, so they do not cover each other
 fig, ax = plt.subplots(figsize = (8, 4))
-lines = [("other areas", BEST, "tab:gray", "-o", -0.02), ("other areas", "words", "tab:gray", "--s", 0.0),
-         ("mental health", BEST, "tab:red", "-o", 0.02), ("mental health", "words", "tab:red", "--s", 0.04)]
+lines = [("other areas", BEST, "#858585", "-o", -0.02), ("other areas", "words", "#858585", "--s", 0.0),
+         ("mental health", BEST, "#D94F52", "-o", 0.02), ("mental health", "words", "#D94F52", "--s", 0.04)]
 for area, name, color, style, move in lines:
     part = areas[areas["area"] == area]
     ax.errorbar([0 + move, 1 + move], part[name], yerr = part["+/- " + name], fmt = style, color = color, capsize = 3,

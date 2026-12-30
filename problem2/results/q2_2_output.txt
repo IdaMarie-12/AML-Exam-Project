@@ -4,21 +4,21 @@
 ================================================================================
 Training vectors: (176642, 64)
 Validation vectors: (29672, 64)
-Time: 8 s
+Time: 11 s
 Parameters in the sentence encoder (not trained again): 4,059,648
 
 ================================================================================
 3. How many sentences before and after?
 ================================================================================
 0 before, 0 after: macro F1 0.7638 (1 s)
-0 before, 1 after: macro F1 0.8113 (4 s)
-0 before, 2 after: macro F1 0.8295 (7 s)
-0 before, 3 after: macro F1 0.8349 (9 s)
-0 before, 4 after: macro F1 0.8389 (11 s)
-0 before, 5 after: macro F1 0.8392 (9 s)
-0 before, 6 after: macro F1 0.8403 (13 s)
+0 before, 1 after: macro F1 0.8113 (5 s)
+0 before, 2 after: macro F1 0.8295 (8 s)
+0 before, 3 after: macro F1 0.8349 (11 s)
+0 before, 4 after: macro F1 0.8389 (13 s)
+0 before, 5 after: macro F1 0.8392 (12 s)
+0 before, 6 after: macro F1 0.8403 (15 s)
 1 before, 0 after: macro F1 0.8074 (5 s)
-1 before, 1 after: macro F1 0.8318 (7 s)
+1 before, 1 after: macro F1 0.8318 (8 s)
 1 before, 2 after: macro F1 0.8384 (10 s)
 1 before, 3 after: macro F1 0.8409 (12 s)
 1 before, 4 after: macro F1 0.8420 (12 s)
@@ -27,38 +27,38 @@ Parameters in the sentence encoder (not trained again): 4,059,648
 2 before, 0 after: macro F1 0.8218 (8 s)
 2 before, 1 after: macro F1 0.8381 (10 s)
 2 before, 2 after: macro F1 0.8416 (11 s)
-2 before, 3 after: macro F1 0.8435 (13 s)
+2 before, 3 after: macro F1 0.8435 (12 s)
 2 before, 4 after: macro F1 0.8451 (15 s)
 2 before, 5 after: macro F1 0.8450 (14 s)
 2 before, 6 after: macro F1 0.8457 (16 s)
 3 before, 0 after: macro F1 0.8306 (14 s)
 3 before, 1 after: macro F1 0.8399 (10 s)
 3 before, 2 after: macro F1 0.8436 (11 s)
-3 before, 3 after: macro F1 0.8451 (15 s)
+3 before, 3 after: macro F1 0.8451 (13 s)
 3 before, 4 after: macro F1 0.8462 (13 s)
 3 before, 5 after: macro F1 0.8464 (15 s)
-3 before, 6 after: macro F1 0.8467 (16 s)
+3 before, 6 after: macro F1 0.8467 (17 s)
 4 before, 0 after: macro F1 0.8339 (13 s)
 4 before, 1 after: macro F1 0.8431 (14 s)
-4 before, 2 after: macro F1 0.8452 (12 s)
-4 before, 3 after: macro F1 0.8462 (13 s)
-4 before, 4 after: macro F1 0.8479 (14 s)
-4 before, 5 after: macro F1 0.8471 (15 s)
+4 before, 2 after: macro F1 0.8452 (13 s)
+4 before, 3 after: macro F1 0.8462 (14 s)
+4 before, 4 after: macro F1 0.8479 (15 s)
+4 before, 5 after: macro F1 0.8471 (16 s)
 4 before, 6 after: macro F1 0.8483 (17 s)
-5 before, 0 after: macro F1 0.8341 (13 s)
+5 before, 0 after: macro F1 0.8341 (14 s)
 5 before, 1 after: macro F1 0.8420 (13 s)
-5 before, 2 after: macro F1 0.8456 (15 s)
+5 before, 2 after: macro F1 0.8456 (14 s)
 5 before, 3 after: macro F1 0.8470 (15 s)
 5 before, 4 after: macro F1 0.8478 (16 s)
 5 before, 5 after: macro F1 0.8478 (17 s)
-5 before, 6 after: macro F1 0.8484 (19 s)
-6 before, 0 after: macro F1 0.8339 (14 s)
+5 before, 6 after: macro F1 0.8484 (18 s)
+6 before, 0 after: macro F1 0.8339 (13 s)
 6 before, 1 after: macro F1 0.8428 (15 s)
 6 before, 2 after: macro F1 0.8462 (17 s)
 6 before, 3 after: macro F1 0.8474 (17 s)
 6 before, 4 after: macro F1 0.8483 (15 s)
 6 before, 5 after: macro F1 0.8486 (15 s)
-6 before, 6 after: macro F1 0.8479 (20 s)
+6 before, 6 after: macro F1 0.8479 (19 s)
 
 Macro F1 (rows = sentences before, columns = sentences after)
 after        0       1       2       3       4       5       6
@@ -128,9 +128,9 @@ objective                      30.5       66.5      2.8      0.3          0.0
 
 The cost, including the sentence-level RNN that the context models build on
                   model  parameters  training (s)
-           sentence RNN     4059973           170
-        context: before     4101253           183
-context: before + after     4138373           184
+           sentence RNN     4059973           172
+        context: before     4101253           186
+context: before + after     4138373           188
 
 ================================================================================
 6. (b) Examples where the context changes the prediction

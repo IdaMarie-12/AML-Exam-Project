@@ -10,8 +10,8 @@ import tensorflow as tf
 from matplotlib import pyplot as plt
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-SPLIT_COLORS = {"training": "tab:gray", "validation": "tab:cyan"}
-LABEL_COLORS = ["tab:blue", "tab:orange", "tab:green", "tab:red", "tab:purple"]
+SPLIT_COLORS = {"training": "#858585", "validation": "tab:cyan"}
+LABEL_COLORS = ["#3674C5", "#E58A2B", "#D94F52", "#D6B32D", "#25A5A5"]
 
 # Load the data
 train = load_split("train")
@@ -61,7 +61,6 @@ print(shares.round(1))
 ax = shares.plot.bar(figsize = (7, 3.5), rot = 0, color = list(SPLIT_COLORS.values()))
 ax.set_xlabel("")
 ax.set_ylabel("Share of sentences (%)")
-ax.set_title("Label distribution")
 save_figure("q1_1_label_distribution")
 
 # The simplest possible model: always predict the largest class

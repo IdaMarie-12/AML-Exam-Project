@@ -1,6 +1,6 @@
 """ Problem 2: Question 2.1. Sentence-level RNN. """
 
-from tools import (LABELS, MODELS, RESULTS, SEED, SENTENCE_LEN, VOCAB_SIZE, class_scores, compare_models, f1_per_class, fit_model, heading, label_numbers, load_split, make_encoder, overall_scores, plot_f1_per_class, plot_histories, predict_labels, save_figure, save_vocabulary, to_numbers)
+from tools import (COLORS, LABELS, MODELS, RESULTS, SEED, SENTENCE_LEN, STEP4_HIGHLIGHT_COLOR, VOCAB_SIZE, class_scores, compare_models, f1_per_class, fit_model, heading, label_numbers, load_split, make_encoder, overall_scores, plot_f1_per_class, plot_histories, predict_labels, save_figure, save_vocabulary, to_numbers)
 
 import json
 import os
@@ -110,7 +110,8 @@ def compare(step, title, options, best):
 
     table = pd.DataFrame(rows)
     print("\n" + table.round(4).to_string(index = False))
-    plot_histories(histories, "q2_1_" + step.replace(" ", "_").lower())
+    color_overrides = {6: STEP4_HIGHLIGHT_COLOR} if step == "Step 4" else None
+    plot_histories(histories, "q2_1_" + step.replace(" ", "_").lower(), color_overrides = color_overrides)
 
     winner = table.loc[table["macro F1"].idxmax(), "option"]
     print(f"Kept for the next step: {winner}")
@@ -189,8 +190,10 @@ print(f"\nAll {len(different)} settings took {different['seconds'].sum() / 60:.0
 # All experiments in one figure, with the first at the top
 experiments = experiments.iloc[::-1]
 fig, ax = plt.subplots(figsize = (8, 6))
-ax.plot(experiments["macro F1"], experiments["step"] + ": " + experiments["option"], "o")
+ax.barh(experiments["step"] + ": " + experiments["option"], experiments["macro F1"], color = COLORS["sentence RNN"])
 ax.set_xlabel("Macro F1 (validation)")
+ax.set_xlim(0, 1)
+ax.set_axisbelow(True)
 ax.grid(axis = "x", alpha = 0.4)
 save_figure("q2_1_all_experiments")
 
@@ -212,7 +215,7 @@ with open(run_file) as f:
     run = json.load(f)
 
 model.summary()
-plot_histories({"Final RNN": run["history"]}, "q2_1_final_model")
+plot_histories({"Final RNN": run["history"]}, "q2_1_final_model", color_overrides = {0: COLORS["sentence RNN"]})
 
 predictions = predict_labels(model, x_val)
 table = val[["abstract_id", "sentence_id", "label"]].copy()

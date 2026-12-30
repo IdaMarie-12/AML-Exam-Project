@@ -28,7 +28,7 @@ MODELS = "problem2/models/"
 for folder in [FIGURES, RESULTS, MODELS]:
     os.makedirs(folder, exist_ok = True)
 
-# The six models of problem 2, and thair colours in the figures
+# The six models of problem 2, and their colours in the figures
 COLORS = {
     "position": "tab:orange",
     "words": "tab:blue",

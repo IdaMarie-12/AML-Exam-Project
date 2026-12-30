@@ -108,7 +108,7 @@ for length in [20, 30, 40, 50, 60, 80, 100]:
 #-------------------------------------------
 # 4. How does the label depend on the position?
 #-------------------------------------------
-heading("4. how does the label depend on the position?")
+heading("4. How does the label depend on the position?")
 
 # Absolute position: 0, 1, 2, ... Relative position: 0 = the first tenth of the abstract, 9 = the last tenth
 MAX_POSITION = 15

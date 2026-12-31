@@ -187,7 +187,58 @@ The biggest room for improvement is classifcation of the background and objectiv
 
 \subsection{Question 2: RNN Models -- A Sentence Alone vs.\ a Sentence in Context}
 \subsubsection{2.1 Sentence-Level RNN}
+\paragraph{Vocabulary size, sequence length and embedding size.} The sentence-level RNN model reads one sentence at a time and sees nothing else from the abstracts. The model has an embedding layer, an LSTM or GRU layer and a softmax layer. There are five outputs, one for each label. Short sentences are padded with zeros so the model skips them. I tested each setting based on the findings in question 1.1 and chose following settings for the final model: 
+\begin{itemize}
+    \item \textbf{Vocabulary size: 20,000 words.} With 20,000 words $3.03\%$ of the words in the validation data is unknown. With 30,000 words, the share decrease to $2.35\%$, while the embedding layer increases $50\%$ in size. Therefore 20,000 words is deemed the better choice, since the payoff is small and the embedding layer is smaller. I also keep the @ symbol and punctuation, because they improved the performance in words only baseline in question 1.2. 
+    \item \textbf{Sequence length: 60 tokens.} Half of the training sentences have at most 24 tokens and $95\%$ have at most 55 tokens. $96.6\%$ of the training sentences are therefore uncut with a maximum sequence length of 60 tokens. As mentioned in question 1.2, the longest sentence has 296 tokens, so some information is lost with a maximum of 60 tokens. However, far most sentences are within the limit and the model will be less costly to train with a shorter sequence length.  
+    \item \textbf{Embedding size: 50, 100 or 200.} The exploration showed no clear preference for the embedding size, but it indicates that the value does not need to be very high. $36.7\%$ of the different words occur only once in the training data, so a large embedding size will not be used much. I therefore test embedding sizes of 50, 100 and 200.
+\end{itemize}
+
+\paragraph{How i selected the final model.} To find the best settings for the model, I tested one hyperparameter at a time and kept the best setting for the next test. I chose this approach, because testing all variations would mean training a lot more models, which would be costly. In this way i trained 17 models in total, which is more aproachable. The downside however is that you might not find the absolute best possible model, because you potentially miss combinations of hyperparameters that work better together than separately.
+
+I started with a simple model, LSTM in one direction with 64 units, embedding dimension 100, no dropout and Adam with a learning rate of 0.001. Then my approach tested these steps: 
+\begin{enumerate}
+    \item \textbf{Type and direction.} I tested LSTM and GRU, reading the sentences in one or both directions. 
+    \item \textbf{Number of units.} I then tested the number of units with 32, 64 and 128 units. 
+    \item \textbf{Embeding size.} I tested embedding sizes of 50, 100 and 200.
+    \item \textbf{Dropout.} I next tested dropout with no dropout, dropout, recurrent dropout or both with a rate of 0.3 or 0.5.
+    \item \textbf{Optimizer and learning rate.} Lastly I tested Adam with learning rates of 0.0003, 0.001 or 0.003 and RMSprop with 0.001.
+\end{enumerate}
+
+As mentioned, for each step i kept the best performing setting on macro F1 and used it for the next step. The training of the models stopped when the validation loss has not improved for 2 epochs and the epoch with the best loss was used. This was with the intention of preventing overfitting. To save computing time, I used 5,000 of the 15,000 training abstracts. All settings took approximately 15 minutes to train on my computer. 
+
+\paragraph{How large are random differences?} Before I present the results, I want to clearify how large a random difference is, meaning how much of the results can be explained by randomness. After I performed the hyperparameter test and was left with the final model, I trained the final model three times with different random seeds. This gave a macro F1 of $0.750$, $0.749$ and $0.745$. The difference between the best and worst result is $0.005$, which means I will not consider differences smaller than this as significant. 
+
+\paragraph{How hyperparameters affect training and validation performance.} The overall results of the hyperparameter tests are shown in the table below, followed by a more detailed explanation of the findings. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Results of the five steps, using 5,000 training abstracts. The macro F1 is measured on the validation data. Source: \file{q2_1_experiments.csv}.}
+    \label{tab:hyperparameters}
+    \begin{tabular}{clcl}
+        \toprule
+        Step & Tested & Macro F1, lowest to highest & Kept \\
+        \midrule
+        1 & LSTM or GRU, one or two directions & 0.703--0.742 & Bidirectional LSTM \\
+        2 & 32, 64 or 128 units & 0.742--0.746 & 32 units \\
+        3 & Embedding dimension 50, 100 or 200 & 0.739--0.748 & 200 \\
+        4 & Dropout and recurrent dropout & 0.744--0.750 & Recurrent dropout 0.5 \\
+        5 & Optimizer and learning rate & 0.739--0.750 & Adam, 0.001 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{q2_1_all_experiments.png}
+    \caption{Macro F1 on the validation data for all experiments, in the order they were run.}
+    \label{fig:q2_1_all_experiments}
+\end{figure}
+
+
+
 \subsubsection{2.2 Context Matters}
+
 \subsubsection{2.3 Is the Model Reading or Counting?}
 
 \subsection{Question 3: Ten Years Later -- Does It Still Work?}

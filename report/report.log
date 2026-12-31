@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  31 DEC 2026 11:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  31 DEC 2026 13:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -478,12 +478,7 @@ File: ../problem2/figures/q1_1_length.png Graphic file (type png)
 Package pdftex.def Info: ../problem2/figures/q1_1_length.png  used on input lin
 e 105.
 (pdftex.def)             Requested size: 386.96027pt x 133.67953pt.
-[4
-
-{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/te
-xlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc} <../problem2/figures/q1
-_1_label_distribution.png> <../problem2/figures/q1_1_length.png>]
-<../problem2/figures/q1_1_label_by_position.png, id=178, 867.24pt x 289.08pt>
+<../problem2/figures/q1_1_label_by_position.png, id=166, 867.24pt x 289.08pt>
 File: ../problem2/figures/q1_1_label_by_position.png Graphic file (type png)
 <use ../problem2/figures/q1_1_label_by_position.png>
 Package pdftex.def Info: ../problem2/figures/q1_1_label_by_position.png  used o
@@ -493,14 +488,19 @@ LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
 21.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [5{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc} <../prob
-lem2/figures/q1_1_label_by_position.png>]
+) [4
+
+{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/te
+xlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2026
+/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc} <../problem2/figures/q1_1_label_dist
+ribution.png>] [5 <../problem2/figures/q1_1_length.png> <../problem2/figures/q1
+_1_label_by_position.png>]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
 44.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-<../problem2/figures/q1_2_f1_per_class.png, id=190, 607.068pt x 289.08pt>
+) [6]
+<../problem2/figures/q1_2_f1_per_class.png, id=200, 607.068pt x 289.08pt>
 File: ../problem2/figures/q1_2_f1_per_class.png Graphic file (type png)
 <use ../problem2/figures/q1_2_f1_per_class.png>
 Package pdftex.def Info: ../problem2/figures/q1_2_f1_per_class.png  used on inp
@@ -512,8 +512,7 @@ Underfull \hbox (badness 1275) in paragraph at lines 169--169
 s, val-i-da-tion data. Source:
  []
 
-[6]
-<../problem2/figures/q1_2_confusion_matrices.png, id=200, 939.51pt x 397.485pt>
+<../problem2/figures/q1_2_confusion_matrices.png, id=201, 939.51pt x 397.485pt>
 
 File: ../problem2/figures/q1_2_confusion_matrices.png Graphic file (type png)
 <use ../problem2/figures/q1_2_confusion_matrices.png>
@@ -521,13 +520,24 @@ Package pdftex.def Info: ../problem2/figures/q1_2_confusion_matrices.png  used
 on input line 177.
 (pdftex.def)             Requested size: 455.24411pt x 192.6041pt.
 [7 <../problem2/figures/q1_2_f1_per_class.png> <../problem2/figures/q1_2_confus
-ion_matrices.png>] [8] (./report.bbl
+ion_matrices.png>] [8]
+Overfull \hbox (33.96466pt too wide) in paragraph at lines 218--229
+ [][] 
+ []
+
+<../problem2/figures/q2_1_all_experiments.png, id=222, 578.16pt x 433.62pt>
+File: ../problem2/figures/q2_1_all_experiments.png Graphic file (type png)
+<use ../problem2/figures/q2_1_all_experiments.png>
+Package pdftex.def Info: ../problem2/figures/q2_1_all_experiments.png  used on 
+input line 233.
+(pdftex.def)             Requested size: 341.43307pt x 256.07178pt.
+[9] [10 <../problem2/figures/q2_1_all_experiments.png>] (./report.bbl
 
 Package natbib Warning: Empty `thebibliography' environment on input line 8.
 
-) [9
+) [11
 
-] [10
+] [12
 
 ] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
@@ -537,27 +547,27 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: FC61F87B6E11C9582610FF58C449762F;6678.
+(rerunfilecheck)             Checksum: 05E5F33E557060422A4A20B556DE9373;6678.
  ) 
 Here is how much of TeX's memory you used:
- 11541 strings out of 467525
- 177153 string characters out of 5418982
- 597248 words of memory out of 5000000
- 40223 multiletter control sequences out of 15000+600000
- 662724 words of font info for 67 fonts, out of 8000000 for 9000
+ 11569 strings out of 467525
+ 177807 string characters out of 5418982
+ 596510 words of memory out of 5000000
+ 40237 multiletter control sequences out of 15000+600000
+ 666987 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,781b,525s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,782b,544s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/lo
 cal/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texliv
 e/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2026/tex
 mf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fon
 ts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
-blic/lm/lmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmt
-t10.pfb>
-Output written on report.pdf (10 pages, 544236 bytes).
+blic/lm/lmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr
+i10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on report.pdf (12 pages, 676908 bytes).
 PDF statistics:
- 280 PDF objects out of 1000 (max. 8388607)
- 239 compressed objects within 3 object streams
- 57 named destinations out of 1000 (max. 500000)
- 242 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 308 PDF objects out of 1000 (max. 8388607)
+ 261 compressed objects within 3 object streams
+ 70 named destinations out of 1000 (max. 500000)
+ 247 words of extra memory for PDF output out of 10000 (max. 10000000)
 

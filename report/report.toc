@@ -16,8 +16,8 @@
 \contentsline {subsubsection}{1.1 Data Exploration}{4}{section*.17}%
 \contentsline {paragraph}{Label distribution.}{4}{section*.18}%
 \contentsline {paragraph}{Length of sentences and abstracts.}{4}{section*.19}%
-\contentsline {paragraph}{Label and position.}{5}{section*.20}%
-\contentsline {paragraph}{Preprocessing already done.}{5}{section*.21}%
+\contentsline {paragraph}{Label and position.}{4}{section*.20}%
+\contentsline {paragraph}{Preprocessing already done.}{4}{section*.21}%
 \contentsline {paragraph}{Sentences in both training and validation.}{5}{section*.22}%
 \contentsline {paragraph}{Consequences for my model.}{5}{section*.23}%
 \contentsline {subsubsection}{1.2 What vs.\ Where}{6}{section*.24}%
@@ -28,11 +28,15 @@
 \contentsline {paragraph}{Implication for the RNN model.}{7}{section*.29}%
 \contentsline {subsection}{Question 2: RNN Models -- A Sentence Alone vs.\ a Sentence in Context}{8}{section*.30}%
 \contentsline {subsubsection}{2.1 Sentence-Level RNN}{8}{section*.31}%
-\contentsline {subsubsection}{2.2 Context Matters}{8}{section*.32}%
-\contentsline {subsubsection}{2.3 Is the Model Reading or Counting?}{8}{section*.33}%
-\contentsline {subsection}{Question 3: Ten Years Later -- Does It Still Work?}{8}{section*.34}%
-\contentsline {subsubsection}{3.1 Your Own 2026 Test Set}{8}{section*.35}%
-\contentsline {subsubsection}{3.2 The Generalization Gap}{8}{section*.36}%
-\contentsline {section}{\numberline {A}Use of Generative AI}{10}{appendix.A}%
-\contentsline {section}{\numberline {B}Which Script Produces Each Result}{10}{appendix.B}%
-\contentsline {section}{\numberline {C}Additional Figures and Tables}{10}{appendix.C}%
+\contentsline {paragraph}{Vocabulary size, sequence length and embedding size.}{8}{section*.32}%
+\contentsline {paragraph}{How i selected the final model.}{8}{section*.33}%
+\contentsline {paragraph}{How large are random differences?}{9}{section*.34}%
+\contentsline {paragraph}{How hyperparameters affect training and validation performance.}{9}{section*.35}%
+\contentsline {subsubsection}{2.2 Context Matters}{9}{section*.36}%
+\contentsline {subsubsection}{2.3 Is the Model Reading or Counting?}{9}{section*.37}%
+\contentsline {subsection}{Question 3: Ten Years Later -- Does It Still Work?}{9}{section*.38}%
+\contentsline {subsubsection}{3.1 Your Own 2026 Test Set}{9}{section*.39}%
+\contentsline {subsubsection}{3.2 The Generalization Gap}{9}{section*.40}%
+\contentsline {section}{\numberline {A}Use of Generative AI}{12}{appendix.A}%
+\contentsline {section}{\numberline {B}Which Script Produces Each Result}{12}{appendix.B}%
+\contentsline {section}{\numberline {C}Additional Figures and Tables}{12}{appendix.C}%

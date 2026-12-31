@@ -193,8 +193,6 @@ INPUT ../problem2/figures/q1_1_length.png
 INPUT ../problem2/figures/q1_1_length.png
 INPUT ../problem2/figures/q1_1_length.png
 INPUT ../problem2/figures/q1_1_length.png
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc
 INPUT ../problem2/figures/q1_1_label_by_position.png
 INPUT ../problem2/figures/q1_1_label_by_position.png
 INPUT ../problem2/figures/q1_1_label_by_position.png
@@ -203,7 +201,10 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ts1-lmr10.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
@@ -216,6 +217,10 @@ INPUT ../problem2/figures/q1_2_confusion_matrices.png
 INPUT ../problem2/figures/q1_2_confusion_matrices.png
 INPUT ../problem2/figures/q1_2_confusion_matrices.png
 INPUT ../problem2/figures/q1_2_confusion_matrices.png
+INPUT ../problem2/figures/q2_1_all_experiments.png
+INPUT ../problem2/figures/q2_1_all_experiments.png
+INPUT ../problem2/figures/q2_1_all_experiments.png
+INPUT ../problem2/figures/q2_1_all_experiments.png
 INPUT ./report.bbl
 INPUT ./report.bbl
 INPUT report.bbl
@@ -228,4 +233,5 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb

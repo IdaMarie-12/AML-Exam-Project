@@ -1,0 +1,38 @@
+\contentsline {section}{Problem 1: Fungi Recognition -- Can We Trust the App?}{3}{section*.2}%
+\contentsline {subsection}{Question 1: Know Your Data Before You Model It}{3}{section*.3}%
+\contentsline {subsubsection}{Choice of metadata fields}{3}{section*.4}%
+\contentsline {subsubsection}{1.1 Validation Design and Leakage}{3}{section*.5}%
+\contentsline {subsubsection}{1.2 Where and When Instead of What}{3}{section*.6}%
+\contentsline {subsection}{Question 2: Deep Learning on the Photos}{3}{section*.7}%
+\contentsline {subsubsection}{2.1 CNN Training and Model Selection}{3}{section*.8}%
+\contentsline {subsubsection}{2.2 A Model for the Phone}{3}{section*.9}%
+\contentsline {subsubsection}{2.3 From Photos to Observations, and Adding Metadata}{3}{section*.10}%
+\contentsline {subsubsection}{2.4 Final Evaluation on the Test Data}{3}{section*.11}%
+\contentsline {subsection}{Question 3: Can the App Be Trusted?}{3}{section*.12}%
+\contentsline {subsubsection}{3.1 The Cost of a Mistake}{3}{section*.13}%
+\contentsline {subsubsection}{3.2 What Does the Model Look At?}{3}{section*.14}%
+\contentsline {section}{Problem 2: Skimming the Medical Evidence -- Sequential Sentence Classification}{4}{section*.15}%
+\contentsline {subsection}{Question 1: Data Exploration and Baselines}{4}{section*.16}%
+\contentsline {subsubsection}{1.1 Data Exploration}{4}{section*.17}%
+\contentsline {paragraph}{Label distribution.}{4}{section*.18}%
+\contentsline {paragraph}{Length of sentences and abstracts.}{4}{section*.19}%
+\contentsline {paragraph}{Label and position.}{5}{section*.20}%
+\contentsline {paragraph}{Preprocessing already done.}{5}{section*.21}%
+\contentsline {paragraph}{Sentences in both training and validation.}{5}{section*.22}%
+\contentsline {paragraph}{Consequences for my model.}{5}{section*.23}%
+\contentsline {subsubsection}{1.2 What vs.\ Where}{6}{section*.24}%
+\contentsline {paragraph}{Position only.}{6}{section*.25}%
+\contentsline {paragraph}{Words only.}{6}{section*.26}%
+\contentsline {paragraph}{Combined.}{6}{section*.27}%
+\contentsline {paragraph}{Words or position.}{7}{section*.28}%
+\contentsline {paragraph}{Implication for the RNN model.}{7}{section*.29}%
+\contentsline {subsection}{Question 2: RNN Models -- A Sentence Alone vs.\ a Sentence in Context}{8}{section*.30}%
+\contentsline {subsubsection}{2.1 Sentence-Level RNN}{8}{section*.31}%
+\contentsline {subsubsection}{2.2 Context Matters}{8}{section*.32}%
+\contentsline {subsubsection}{2.3 Is the Model Reading or Counting?}{8}{section*.33}%
+\contentsline {subsection}{Question 3: Ten Years Later -- Does It Still Work?}{8}{section*.34}%
+\contentsline {subsubsection}{3.1 Your Own 2026 Test Set}{8}{section*.35}%
+\contentsline {subsubsection}{3.2 The Generalization Gap}{8}{section*.36}%
+\contentsline {section}{\numberline {A}Use of Generative AI}{10}{appendix.A}%
+\contentsline {section}{\numberline {B}Which Script Produces Each Result}{10}{appendix.B}%
+\contentsline {section}{\numberline {C}Additional Figures and Tables}{10}{appendix.C}%

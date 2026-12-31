@@ -28,7 +28,7 @@
 \cfoot{\thepage{} of \pageref*{LastPage}}
 
 % ---------- Small helpers ----------
-\graphicspath{{figures/}}
+\graphicspath{{figures/}{../problem2/figures/}}
 \setcounter{secnumdepth}{0}   % no automatic numbers: the headings use the exam's own numbers
 \setcounter{tocdepth}{3}      % show 1.1, 1.2 ... in the table of contents
 \newcommand{\checkbox}{$\square$}
@@ -86,9 +86,104 @@
 \section{Problem 2: Skimming the Medical Evidence -- Sequential Sentence Classification}
 \subsection{Question 1: Data Exploration and Baselines}
 \subsubsection{1.1 Data Exploration}
-The training data consists of 176,642 sentences from 15,000 abstracts and the validation data consists of 29,672 sentences from 2,500 abstracts. There are no missing values, no abstract is in both sets, and the sentence numbers have no gaps. Therefore the sentence number can be used as the position indicator. 
+The training data consists of 176,642 sentences from 15,000 abstracts and the validation data consists of 29,672 sentences from 2,500 abstracts. There are no missing values, no abstract is in both sets and no sentence numbers are missing or duplicated within an abstract. Therefore the sentence number can be used as the position of the sentence in the abstract.
+
+\paragraph{Label distribution.} The labels are unevenly distributed, which can be seen in Figure \ref{fig:q1_1_label_distribution}. The training data, methods ($33.6\%$) and results ($32.8\%$) are the most common labels followed by conclusions ($15.4\%$), background ($10.4\%$) and objective as the smallest class ($7.8\%$). The validation data has a very similar distribution. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{q1_1_label_distribution.png}
+    \caption{Share of sentences with each label in the training and validation data.}
+    \label{fig:q1_1_label_distribution}
+\end{figure}
+
+\paragraph{Length of sentences and abstracts.} Half of the training sentences have at most 24 tokens and $95\%$ have at most 55 tokens. The longest sentence has 296 tokens. The sentences labeled "results" are the longest, with an average of 30.5 tokens. 
+Half of the training abstracts have at most 11 sentences and $90\%$ have at most 16 sentences (Figure~\ref{fig:q1_1_length})..
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{q1_1_length.png}
+    \caption{Tokens per sentence(left) and sentences per abstract (right). Sentences with more than 100 tokens are shown as 100.}
+    \label{fig:q1_1_length}
+\end{figure}
+
+\paragraph{Label and position.} The label distribution varies with the position of the sentence in the abstract. The first sentence is most often labeled objective ($50.1\%$) or background ($49.2\%$). The last sentence is almost always labeled conclusions ($97.6\%$)\ref{fig:label_by_position}. In the left graph in the figure below~\ref{fig:label_by_position} you see a wave pattern suggesting the a common struture of the abstracts is first background and/or objective, then methods and results and finally conclusions. It seems that the label can partly be predicted based on the position of the sentence in the abstract. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{q1_1_label_by_position.png}
+    \caption{Share of each label by absolute position (left) and relative position (right), training data.}
+    \label{fig:label_by_position}
+\end{figure}
+
+\paragraph{Preprocessing already done.} The sentences have already been preprocessed. I examined the text and found the following:
+\begin{itemize}
+    \item \textbf{Numbers are replaced with a @ symbol.} No sentence contains a number, which is odd for abstracts. However $51.0\%$ of the sentences contains a @ symbol, which is a high value for the symbol. I therefore looked at some abstracts and found that the @ symbol was replacing numbers. 
+    \item \textbf{The text is split into tokens.} There are spaces around the punctiation, $99.4\%$ of sentences end with a space before the full stop, indicating that the sentences have been tokenized. 
+    \item \textbf{Upper-case letters are kept.} $99.5\%$ of sentences contain at least one upper-case letter.
+    \item \textbf{There are no non-ASCII characters.} $0\%$ of sentences contain non-ASCII characters. 
+\end{itemize}
+
+\paragraph{Sentences in both training and validation.} In the validation data, 321 sentences (1.08\%) also appear in the training data. The most frequent are standard phrases, for example \textit{"This study is registered with ClinicalTrials.gov"} and \textit{"Randomized controlled trial"}. Copying the label from the training data would be correct $95.0\%$ of the time. 
+
+I keep the sentences in both sets, because they are few, no abstracts are in both sets and the common phrases would most likely also appear in new abstracts. They can make the validation results look better than they are, but it is expected that the effect is small. 
+
+\paragraph{Consequences for my model.} The gained knowledge about the data have following consequences for the choices I will make for the model: 
+\begin{itemize}
+    \item \textbf{Performance measure.} I plan on using macro F1 as the performance measure, because the classes are uneven distributed. Methods makes up $33.6\%$ of the training sentences, but objective only $7.8\%$. Accuracy would mostly show how wel a model handles the large classes, not the small ones. F1 combines precision and recall for one class and macro F1 is the average of the five F1 scores, so each class is weighted equally regardless of size. This means if a model ignore a small class like objective, it will get a low macro F1 score. 
+    \item \textbf{Sequence length.} I plan on using a maximum sequence length of 60 tokens, which leaves $96.6\%$ of the training sentences uncut. 
+    \item \textbf{Vocabulary.} I plan on keeping the 20,000 most common words in the training data, which leaves $3.03\%$ of the words in the validation data unknown. With 30,000 words, the share only falls to $2.35\%$, while the embedding layer becomes $50\%$ larger. Therefore I deam 20,000 word sufficient.
+    \item \textbf{Punctuation.} @ and punctuation must be kept deliberately, because the default settings of Keras and scikit-learn remove them. 
+\end{itemize}
 
 \subsubsection{1.2 What vs.\ Where}
+As mentioned above, I choose between the models using macro F1, because the classes are uneven distributed and I want the models to work for all classes, not just the large ones. Accuracy alone is not enough to evaluate the models. A model that always predicts methods correctly reaches an accuracy of $33.5\%$, but a macro F1 of $0.100$, indicating poor performance on the smaller classes. Regarding this, I still report accuracy, macro precision and macro recall, to see where the models potentially fails. 
+
+\paragraph{Position only.} For the first baseline I use a decision tree classifier, because the order of the labels follow a similar pattern across abstracts. A decision tree can be described with simple rules, for example "if the sentence is the first in the abstract, it is objective or background". I first gave the tree the sentence number, which resulted in a macro F1 of $0.536$. The problem with this is that sentence number eight can be a result in a long abstract or a conclusions in a short abstract. I therefore also tried adding the distance to the end and the relative position, which increased the macro F1 to $0.615$. The downside of this, is that the model now has to see the whole abstract every time it predicts a sentence.
+
+\paragraph{Words only.} For the second baseline I use a linear SVM classifier on TF-IDF features, because the words in multiple sentences count less than more unique words. I use \texttt{LinearSVC} from scikit-learn since an ordinary SVM is too slow on 176,642 sentences. I tested if word pairs and punctuation helped, which it did. With word pairs the macro F1 increased from $0.746$ to $0.775$. Without @ and punctuation the macro F1 was $0.763$, probably because @ replaces the numbers, meaning it is a common word in abstracts.
+
+\paragraph{Combined.} The third baseline is the same SVM as in words only, but it gets the sentence number and the distance the end as well. This increased the macro F1 to $0.842$ compared with $0.775$ for words only and $0.615$ for position only. This shows that both the words and the position is valuable information for the models performance. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{The three baselines on the validation data. Source: \file{q1_2_output.txt}.}
+    \label{tab:baselines}
+    \begin{tabular}{lcccc}
+        \toprule
+        Model & Macro F1 & Accuracy & Macro precision & Macro recall \\
+        \midrule
+        Always methods & 0.100 & 0.335 & -- & -- \\
+        Position only  & 0.641 & 0.712 & 0.662 & 0.630 \\
+        Words only     & 0.775 & 0.844 & 0.790 & 0.766 \\
+        Combined       & \textbf{0.842} & \textbf{0.896} & \textbf{0.852} & \textbf{0.837} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Words or position.} Methods and results are mainly recognized by the words with a F1 score of $0.916$ and $0.901$, compared with $0.743$ and $0.760$ for position only. Conclusions are recognized almost the same by words an dosition, but the best result is when they are combined. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{q1_2_f1_per_class.png}
+    \caption{F1 score for each class for the three baselines, validation data. Source: \file{q1_2_baselines.py}.}
+    \label{fig:baselines-f1}
+\end{figure}
+
+Background and objective seems to be the most difficult classes to recognize. They both appear at the beginning of the abstract with almost equal share, so the position is not enough to distinguish between them. Position gives a F1 score of $0.442$ for background and $0.440$ for objective. The words seems to be more useful with a F1 score of $0.641$ for background and $0.627$ for objective. Combining words and position gives a better score, however the model labels the objective sentences as background $36\%$ of the time, so it is still difficult to distinguish between the two classes. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{q1_2_confusion_matrices.png}
+    \caption{Confusion matrices for the three baselines, validation data. Each row shows how the sentences with that true label were predicted, in percent. Source: \file{q1_2_baselines.py}.}
+    \label{fig:baselines-confusion}
+\end{figure}
+
+\paragraph{Implication for the RNN model.} The baselines show that the both position and the words are important for a model to perform well. An RNN that only sees one sentence at a time does not have the position so a fair comparison in this case is the words only baseline, with a macro F1 of $0.775$. 
+
+In the baselines, the combined model performed overall best with a macro F1 of $0.842$. I therefore expect that an RNN that sees words only will not be enough to beat the combined baseline. An RNN must therefore need see more than just words and learn something about the position of the words in the sentences and the abstracts as a whole. 
+
+The biggest room for improvement is classifcation of the background and objective. As mentioned, these classes overlap in both words and position, so an RNN model must learn to distinguish between them. I expect this can be done by either identifing small differences in how the sentences are written and/or by looking at sentences around them.
 
 \subsection{Question 2: RNN Models -- A Sentence Alone vs.\ a Sentence in Context}
 \subsubsection{2.1 Sentence-Level RNN}

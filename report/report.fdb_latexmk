@@ -1,19 +1,24 @@
 # Fdb version 4
-["bibtex report"] 1798720276.87901 "report.aux" "report.bbl" "report" 1798720278.01782 0
+["bibtex report"] 1798723499.98721 "report.aux" "report.bbl" "report" 1798723501.77682 0
   "./refs.bib" 1798553192.0003 1894 edcb31c483058afc265325ac6862cefb ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1798720277.82763 8701 9166d358004de56e5ac5a28cb8f34dc6 "pdflatex"
+  "report.aux" 1798723501.57994 10467 2c50619ca7b42fe8cbf3839c1f072016 "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1798720276.95213 "report.tex" "report.pdf" "report" 1798720278.01793 0
+["pdflatex"] 1798723500.07241 "report.tex" "report.pdf" "report" 1798723501.77694 0
   "../problem2/figures/q1_1_label_by_position.png" 1798661185.12258 63578 22acb23d420ffc355f6e2aae8f12eea3 ""
   "../problem2/figures/q1_1_label_distribution.png" 1798661184.55249 37878 b0accfaa9dbb1e2002a9dab7f5299cec ""
   "../problem2/figures/q1_1_length.png" 1798661185.0057 59228 210bc4463a544bacfcd1acdda317e258 ""
   "../problem2/figures/q1_2_confusion_matrices.png" 1798661352.81586 148483 d53e1fb967dcad7cea386998cb87b8f7 ""
   "../problem2/figures/q1_2_f1_per_class.png" 1798661352.58159 37214 4a65f96cc419c8c064e9132710178b4c ""
-  "../problem2/figures/q2_1_all_experiments.png" 1798662372.64024 120880 5a2fe147df11e5256f958b8066b1292f ""
+  "../problem2/figures/q2_1_final_model.png" 1798662547.3376 90161 a8e4abb24d6eee13ba5fdd317a36402e ""
+  "../problem2/figures/q2_1_step_1.png" 1798661517.23521 167917 4bc6a954bcba76e80f150686ed0c8b68 ""
+  "../problem2/figures/q2_1_step_2.png" 1798661635.17007 151866 ae6947d906b188ce3e2ed08a82702b4d ""
+  "../problem2/figures/q2_1_step_3.png" 1798661705.91747 152126 71d9b7f90348f6f99c73dfec5e394d21 ""
+  "../problem2/figures/q2_1_step_4.png" 1798662048.74766 248103 a4f4344cb6cff76951bf00b7d2c2e607 ""
+  "../problem2/figures/q2_1_step_5.png" 1798662254.7263 163939 e6f9dcdfd35d05b83d3e66c46860518b ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc" 1202520719 2327 9d6df24f9c4f7368395224341a95523a ""
@@ -118,11 +123,11 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1796133331 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1796133253 3636771 315303e37f4257c952575e92cc5661b3 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "report.aux" 1798720277.82763 8701 9166d358004de56e5ac5a28cb8f34dc6 "pdflatex"
-  "report.bbl" 1798720276.95039 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex report"
-  "report.out" 1798720277.82842 6678 05e5f33e557060422a4a20b556de9373 "pdflatex"
-  "report.tex" 1798720208.90257 19996 dd6aeddf406e3fa79384d1bee5e77337 ""
-  "report.toc" 1798720277.82859 3377 ae76dcfef8cffeb30a6a2f3cbf4484de "pdflatex"
+  "report.aux" 1798723501.57994 10467 2c50619ca7b42fe8cbf3839c1f072016 "pdflatex"
+  "report.bbl" 1798723500.07057 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex report"
+  "report.out" 1798723501.58076 6678 6e9a9da07a846f78266ecef7c8e2493f "pdflatex"
+  "report.tex" 1798723494.32136 24744 39e2446dddd4e1672402b412d7135d4b ""
+  "report.toc" 1798723501.58095 3516 d2136e89c8ffcf4c408f29e4eff53f1e "pdflatex"
   (generated)
   "report.aux"
   "report.log"

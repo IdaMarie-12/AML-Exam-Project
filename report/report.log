@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  31 DEC 2026 13:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  31 DEC 2026 14:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -525,19 +525,52 @@ Overfull \hbox (33.96466pt too wide) in paragraph at lines 218--229
  [][] 
  []
 
-<../problem2/figures/q2_1_all_experiments.png, id=222, 578.16pt x 433.62pt>
-File: ../problem2/figures/q2_1_all_experiments.png Graphic file (type png)
-<use ../problem2/figures/q2_1_all_experiments.png>
-Package pdftex.def Info: ../problem2/figures/q2_1_all_experiments.png  used on 
-input line 233.
-(pdftex.def)             Requested size: 341.43307pt x 256.07178pt.
-[9] [10 <../problem2/figures/q2_1_all_experiments.png>] (./report.bbl
+<../problem2/figures/q2_1_step_1.png, id=223, 867.24pt x 289.08pt>
+File: ../problem2/figures/q2_1_step_1.png Graphic file (type png)
+<use ../problem2/figures/q2_1_step_1.png>
+Package pdftex.def Info: ../problem2/figures/q2_1_step_1.png  used on input lin
+e 235.
+(pdftex.def)             Requested size: 455.24411pt x 151.74721pt.
+<../problem2/figures/q2_1_step_2.png, id=225, 867.24pt x 289.08pt>
+File: ../problem2/figures/q2_1_step_2.png Graphic file (type png)
+<use ../problem2/figures/q2_1_step_2.png>
+Package pdftex.def Info: ../problem2/figures/q2_1_step_2.png  used on input lin
+e 244.
+(pdftex.def)             Requested size: 455.24411pt x 151.74721pt.
+<../problem2/figures/q2_1_step_3.png, id=227, 867.24pt x 289.08pt>
+File: ../problem2/figures/q2_1_step_3.png Graphic file (type png)
+<use ../problem2/figures/q2_1_step_3.png>
+Package pdftex.def Info: ../problem2/figures/q2_1_step_3.png  used on input lin
+e 253.
+(pdftex.def)             Requested size: 455.24411pt x 151.74721pt.
+<../problem2/figures/q2_1_step_4.png, id=229, 867.24pt x 289.08pt>
+File: ../problem2/figures/q2_1_step_4.png Graphic file (type png)
+<use ../problem2/figures/q2_1_step_4.png>
+Package pdftex.def Info: ../problem2/figures/q2_1_step_4.png  used on input lin
+e 262.
+(pdftex.def)             Requested size: 455.24411pt x 151.74721pt.
+[9] [10 <../problem2/figures/q2_1_step_1.png> <../problem2/figures/q2_1_step_2.
+png> <../problem2/figures/q2_1_step_3.png>]
+<../problem2/figures/q2_1_step_5.png, id=251, 867.24pt x 289.08pt>
+File: ../problem2/figures/q2_1_step_5.png Graphic file (type png)
+<use ../problem2/figures/q2_1_step_5.png>
+Package pdftex.def Info: ../problem2/figures/q2_1_step_5.png  used on input lin
+e 271.
+(pdftex.def)             Requested size: 455.24411pt x 151.74721pt.
+<../problem2/figures/q2_1_final_model.png, id=253, 867.24pt x 289.08pt>
+File: ../problem2/figures/q2_1_final_model.png Graphic file (type png)
+<use ../problem2/figures/q2_1_final_model.png>
+Package pdftex.def Info: ../problem2/figures/q2_1_final_model.png  used on inpu
+t line 282.
+(pdftex.def)             Requested size: 455.24411pt x 151.74721pt.
+[11 <../problem2/figures/q2_1_step_4.png> <../problem2/figures/q2_1_step_5.png>
+] [12 <../problem2/figures/q2_1_final_model.png>] (./report.bbl
 
 Package natbib Warning: Empty `thebibliography' environment on input line 8.
 
-) [11
+) [13
 
-] [12
+] [14
 
 ] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
@@ -547,13 +580,13 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 05E5F33E557060422A4A20B556DE9373;6678.
+(rerunfilecheck)             Checksum: 6E9A9DA07A846F78266ECEF7C8E2493F;6678.
  ) 
 Here is how much of TeX's memory you used:
- 11569 strings out of 467525
- 177807 string characters out of 5418982
- 596510 words of memory out of 5000000
- 40237 multiletter control sequences out of 15000+600000
+ 11628 strings out of 467525
+ 179605 string characters out of 5418982
+ 597992 words of memory out of 5000000
+ 40287 multiletter control sequences out of 15000+600000
  666987 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,11n,79p,782b,544s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -564,10 +597,10 @@ mf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fon
 ts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
 blic/lm/lmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr
 i10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on report.pdf (12 pages, 676908 bytes).
+Output written on report.pdf (14 pages, 1359847 bytes).
 PDF statistics:
- 308 PDF objects out of 1000 (max. 8388607)
- 261 compressed objects within 3 object streams
- 70 named destinations out of 1000 (max. 500000)
- 247 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 343 PDF objects out of 1000 (max. 8388607)
+ 284 compressed objects within 3 object streams
+ 79 named destinations out of 1000 (max. 500000)
+ 272 words of extra memory for PDF output out of 10000 (max. 10000000)
 

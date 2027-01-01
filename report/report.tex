@@ -228,16 +228,164 @@ As mentioned, for each step i kept the best performing setting on macro F1 and u
     \end{tabular}
 \end{table}
 
+\textbf{Step 1: Type and direction.} Figure \ref{fig:q2_1_step_1} shows that reading the sentence in both direction increased the macro F1 from $0.703$ to $0.733$ for the GRU and from $0.734$ to $0.742$ for the LSTM. The models with two directions learn faster, their validation loss is lowest after the first epoch, compared with the second epoch for one direction. The LSTM performed better than the GRU, so i kept the bidirectional LSTM for the next step.
+
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{q2_1_all_experiments.png}
-    \caption{Macro F1 on the validation data for all experiments, in the order they were run.}
-    \label{fig:q2_1_all_experiments}
+    \includegraphics[width=\textwidth]{q2_1_step_1.png}
+    \caption{Training and validation loss and accuracy for the Step 1 RNN settings.}
+    \label{fig:q2_1_step_1}
 \end{figure}
 
+\textbf{Step 2: Number of units.} The training and validation curves is almost the same for 32, 64 and 128 units, as shoewn in Figure \ref{fig:q2_1_step_2}. The macro F1 score are $0.004$ of each other, which is smaller than the random difference of $0.005$, meaning there is no significant difference between the three settings. I kept 32 units, because it is the smallest model and therefore the fastest to train.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{q2_1_step_2.png}
+    \caption{Training and validation loss and accuracy for the number-of-units settings.}
+    \label{fig:q2_1_step_2}
+\end{figure}
+
+\textbf{Step 3: Embedding size.} A larger embedding makes the training loss fall faster, but the validation loss also start to increase earlier, as seen in Figure \ref{fig:q2_1_step_3}. An embedding size of 50 seems to be too small, scoring a macro F1 of $0.739$ compared with $0.748$ for 200. The difference between 100 ($0.746$) and 200 is $0.002$, which is smaller than the random difference. I therefore kept the 200 embedding size, because it is the largest and has the best performance.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{q2_1_step_3.png}
+    \caption{Training and validation loss and accuracy for the embedding-size settings.}
+    \label{fig:q2_1_step_3}
+\end{figure}
+
+\textbf{Step 4: Dropout.} Dropout overall reduce overfitting, but in this case it does not clearly improve the model. Without dropout the validation loss increases the fastest, and with 0.5 for both types it increases the slowest (Figure \ref{fig:q2_1_step_4}). I use a recurrent dropout of 0.5, which has the highest macro F1 score of $0.750$, however the model without dropout is only $0.002$ lower, which is smaller than the random difference. I it probably because the training goes back to the best epoch already. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{q2_1_step_4.png}
+    \caption{Training and validation loss and accuracy for the dropout settings.}
+    \label{fig:q2_1_step_4}
+\end{figure}
+
+\textbf{Step 5: Optimizer and learning rate.} With a learning rate of 0.003 the validation loss is lowest after the first epoch and then increases quickly, as shown in Figure \ref{fig:q2_1_step_5}. With 0.0003, the model learns more slowly and needs 3 epochs. Adam with 0.001 learning rate is in betwen and has the highest macro F1 score of $0.750$. RMSprop with 0.001 learning rate has a macro F1 of $0.746$, which is $0.004$ lower than Adam, but still within the random difference. I therefore kept Adam with a learning rate of 0.001.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{q2_1_step_5.png}
+    \caption{Training and validation loss and accuracy for the optimizer and learning-rate settings.}
+    \label{fig:q2_1_step_5}
+\end{figure}
+
+\paragraph{Final model.} The final model is a bidrectional LSTM with 32 units, embedding size of 200, recurrent dropout of 0.5 and Adam with a learning rate of 0.001. The model has 4,059,973 parameters and 4,000,000 of them are in the embedding layer. I trained the final model on all 15,000 abstracts in the training data and reached a macro F1 of $0.764$ and a accuracy of $82.9\%$. The same settings gave a macro F1 of $0.750$ and an accuracy of $82.9\%$ on 5,000 abstracts, so more training data improved the performance. 
+
+The second epoch is the best, after this, the validation loss increases from $0.460$ to $0.542$ while the training loss decreases further (Figure \ref{fig:q2_1_final_model}). I suspect the model overfits after the second epoch.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{q2_1_final_model.png}
+    \caption{Training and validation loss and accuracy for the final sentence-level RNN.}
+    \label{fig:q2_1_final_model}
+\end{figure}
+
+\paragraph{Comparison with the baselines.} The sentence-level RNN model has a macro F1 of $0.764$, which is slightly lower than the words only baseline of $0.775$ and quit a bit lower than the combined baseline of $0.842$. Reading the words in order does not seem to gice a better result than using a single words and word pairs. The sentence-level RNN model does not have the position information, which is probably why it does not beat the combined baseline.
 
 \subsubsection{2.2 Context Matters}
+\paragraph{How the context enters the model.} The context model builds on the sentence-level RNN model from question 2.1 and has following two levels:
+\begin{enumerate}
+    \item \textbf{Sentence level.} Each sentence is read by the final model from question 2.1 with the last layer removed. Instead of a label it gives a vector of 64 numbers, which works as a short summary of the sentence. The model is not trained again.
+    \item \textbf{Context level.} Next, one LSTM reads vectors of the sentence before and another LSTM reads the vectors of the sentence after. Both end with the sentence closest to the one that is classified. The results are combined with the vector of the sentence itself and sent through a dense layer and a softmax layer to give the final label. 
+\end{enumerate}
+
+\paragraph{Why I chose this design.} I chose this design, because it is a fairly simple way of adding context to the sentence-level RNN model, and it makes the comparison fair between the two models. Furthermore, it is fast to train, each sentence is only read once, which saves computing time. 
+
+\paragraph{How much context to use.} I first tested with 0-4 sentences before and after, but as seen in Figure \ref{fig:q2_2_number_of_sentences}, the best option in this case is four sentences before and after. I therefore increased to test with 0-6 sentences before and after. In Figure \ref{fig:q2_2_number_of_sentences} all 49 combinations are shown and it is clearly valuable to have context. Increasing the test scope did not improve the performance significantly, all combinations with four to siz sentences on each side are between $0.847$ and $0.849$. 
+
+\paragraph{The value of looking ahead.} To isolate the value of looking ahead versus looking back, I compare a version that only uses the four sentences before with a version that only uses the four sentences after. The results are shown in Table~\ref{tab:looking-ahead}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Macro F1 on the validation data for five versions of the context model, with three random seeds for each. Only the context level is trained again with each seed. Source: \file{q2_2_seeds.csv}.}
+    \label{tab:looking-ahead}
+    \begin{tabular}{lcccc}
+        \toprule
+        Version & Before & After & Mean macro F1 & Lowest--highest \\
+        \midrule
+        No sentences around & 0 & 0 & 0.764 & 0.764--0.764 \\
+        Only before         & 4 & 0 & 0.833 & 0.832--0.834 \\
+        Only after          & 0 & 4 & 0.838 & 0.837--0.839 \\
+        Two on each side    & 2 & 2 & 0.842 & 0.842--0.842 \\
+        Before and after    & 4 & 4 & \textbf{0.848} & 0.848--0.848 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Looking ahead by four sentences improves the model with a macro F1 of $0.838$ compared with $0.764$ for no context at all. Looking back by four sentences also improves the model with a macro F1 of $0.833$. The best results is when the model looks both four sentences before and after with a macro F1 of $0.848$. The difference between looking ahead and looking back is small, but looking ahead seems to be slightly more valuable than looking back.
+
+\paragraph{Comparison with the sentence-level RNN and the baselines.}
+\begin{table}[htbp]
+    \centering
+    \caption{All six models on the validation data. The best result in each column is in bold. Source: \file{q2_2_output.txt}.}
+    \label{tab:all-models-validation}
+    \begin{tabular}{lcccc}
+        \toprule
+        Model & Macro F1 & Accuracy & Macro precision & Macro recall \\
+        \midrule
+        Position only             & 0.641 & 0.712 & 0.662 & 0.630 \\
+        Words only                & 0.775 & 0.844 & 0.790 & 0.766 \\
+        Combined baseline         & 0.842 & 0.896 & \textbf{0.852} & 0.837 \\
+        Sentence-level RNN        & 0.764 & 0.829 & 0.783 & 0.757 \\
+        Context: only before      & 0.834 & 0.887 & 0.840 & 0.830 \\
+        Context: before and after & \textbf{0.848} & \textbf{0.901} & \textbf{0.852} & \textbf{0.844} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The model with context on both sides performs best, but it is only slightly better than the combined baseline with a macro F1 of $0.848$ compared with $0.842$. The two models have the same macro precision of $0.852$, so the difference comes from higher recall. The model that only looks back does not beat the combined baseline. It could be that the combined baseline knows the position of the sentence based how far it is from the end.
+
+\paragraph{Which classes does the context help?}
+The contetz helps all five classes. The table below shows the F1 score for each class for each model and how much of this comes from looking ahead. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{F1 score for each class with and without context, validation data. The total gain is the difference between the sentence-level RNN and the model with context before and after. The gain from looking ahead is the difference between only before and before and after. The gains are calculated before rounding. Source: \file{q2_2_f1_per_class.csv}.}
+    \label{tab:context-per-class}
+    \begin{tabular}{lccccc}
+        \toprule
+        Class & Sentence RNN & Only before & Before and after & Total gain & Gain from looking ahead \\
+        \midrule
+        Background  & 0.644 & 0.736 & 0.735 & 0.090 & $-0.002$ \\
+        Objective   & 0.625 & 0.663 & 0.678 & 0.053 & 0.015 \\
+        Methods     & 0.904 & 0.939 & 0.947 & 0.043 & 0.009 \\
+        Results     & 0.887 & 0.922 & 0.940 & 0.053 & 0.018 \\
+        Conclusions & 0.757 & 0.910 & 0.940 & \textbf{0.183} & \textbf{0.030} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The classes that benefit the most from context are conclusions and backgrounds. The sentence-level RNN model labels $9.5\%$ of the background sentences as conclusions, and with context on both sides it falls to $0.2\%$. I suspect that the context helps identify whether the sentence is in the beginning or the end of the abstract. The sentences before are enough to identify the background sentences, where looking ahead does not improve the performance. The four other classes benefit from the sentences after, conclusion and results the most.
+
+Objective is still the most difficult class to identify. The context model labels $30.5\%$ of the objectives sentences as background, compared with $36.0\%$ of the sentence-level RNN model. It also labels more background sentences as objectives ($22.5\%$ compared with $11.1\%$). The two classes is often next to each other, so the context does not always show where one ends and the other begins. 
+
+\paragraph{Was the extra cost worth it?}
+\begin{table}[htbp]
+    \centering
+    \caption{Number of parameters and training time. The numbers for the context models include the sentence-level RNN that they build on. Source: \file{q2_2_output.txt}.}
+    \label{tab:context-cost}
+    \begin{tabular}{lrr}
+        \toprule
+        Model & Parameters & Training time \\
+        \midrule
+        Sentence-level RNN        & 4,059,973 & 172 s \\
+        Context: only before      & 4,101,253 & 186 s \\
+        Context: before and after & 4,138,373 & 188 s \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Compared with the sentence-level RNN, the extra cost is worth it. The context model has $1.9\%$ more parameters and takes $9\%$ longer to train on my computer, but the macro F1 increases from $0.764$ to $0.848$, which is a significant improvement. 
+
+\paragraph{Examples where the context changes the prediction.} Compared with the sentence-level RNN, the context model corrects 2,734 of the 29,672 validation sentences, but makes 590 correct predictions wrong. For 633 of the corrected sentences, only the model that also looks ahead is right. Here are four examples: 
+\begin{enumerate}
+    \item \textbf{Context corrects the prediction.} Abstract 25118263, sentence_id 10, conclusion, \textit{"Therefore , particular attention is needed when wearing pinhole glasses while driving..."}. The sentence-level RNN predicts background, while the context model correctly predicts conlusion. 
+    \item \textbf{Looking ahead is needed.} Abstract 24835303, sentence_id 9, methods, \textit{"A score above @ \% of the maximum possible score was considered a positive indicator of pain."}
+\end{enumerate}
 
 \subsubsection{2.3 Is the Model Reading or Counting?}
 
